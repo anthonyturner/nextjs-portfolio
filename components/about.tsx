@@ -1,5 +1,6 @@
 'use client'
 
+import { codexWorkflowData } from '@/lib/data'
 import { useSectionInView } from '@/lib/hooks'
 import { motion } from 'framer-motion'
 import SectionHeading from './section-heading'
@@ -31,7 +32,13 @@ export default function About() {
       <p className="mb-3">
         I bring a strong focus on <span className="font-medium">AI-assisted software engineering</span>, using{' '}
         <span className="font-medium">GitHub Copilot, OpenAI Codex, and prompt engineering</span> to accelerate
-        architecture, implementation, debugging, testing, and documentation without sacrificing code quality.
+        architecture, implementation, debugging, testing, and documentation without sacrificing code quality.{' '}
+        <a
+          href={`#${codexWorkflowData.sectionId}`}
+          className="rounded-sm font-medium text-amber-800 underline underline-offset-4 hover:text-amber-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800"
+        >
+          {codexWorkflowData.aboutLink}
+        </a>
       </p>
       <p>
         <span className="italic">When I&apos;m not coding</span>, I enjoy gaming, movies, and dancing. I&apos;m also
