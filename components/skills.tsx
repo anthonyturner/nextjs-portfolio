@@ -27,10 +27,10 @@ export default function Skills() {
   return (
     <section ref={ref} id="skills" className="mb-20 max-w-[53rem] text-center leading-8 scroll-mt-28 sm:mb-40">
       <SectionHeading>My skills</SectionHeading>
-      <ul className="flex flex-wrap gap-2 text-lg text-gray-800">
+      <ul className="flex flex-wrap gap-2 text-lg text-gray-800 dark:text-gray-100">
         {skillsData.map((skill, index) => (
           <motion.li
-            className="bg-white border border-black/[0.1] rounded-xl px-5 py-3 hover:bg-amber-600"
+            className="bg-white dark:bg-gray-900 border border-black/[0.1] dark:border-gray-700 rounded-xl px-5 py-3 hover:bg-amber-600 dark:hover:bg-gray-800"
             key={index}
             variants={fadeInAnimVariants}
             initial="initial"

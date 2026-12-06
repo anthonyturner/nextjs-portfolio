@@ -1,5 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 @import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --toast-background: #fff;
+  --toast-text: #363636;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --toast-background: var(--color-gray-900);
+  --toast-text: var(--color-gray-100);
+}
 /* In globals.css */
 
 body {

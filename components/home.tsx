@@ -26,7 +26,7 @@ export default function Home() {
               height="192"
               quality="95"
               priority={true}
-              className="h-24 w-24 rounded-full object-cover border-[0.35rem] border-white shadow-xl"
+              className="h-24 w-24 rounded-full object-cover border-[0.35rem] border-white dark:border-gray-700 shadow-xl"
             />
           </motion.div>
           <motion.span
@@ -57,7 +57,7 @@ export default function Home() {
         implementation, debugging, testing, and delivery.
       </motion.h1>
       <motion.div
-        className="mb-10 px-4 text-base leading-relaxed text-gray-700"
+        className="mb-10 px-4 text-base leading-relaxed text-gray-700 dark:text-gray-300"
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
@@ -81,12 +81,12 @@ export default function Home() {
       >
         <Link
           href="#contact"
-          className="group bg-gray-900 text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:bg-gray-950 active:scale-105 transition"
+          className="group bg-gray-900 dark:bg-gray-700 text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:bg-gray-950 dark:hover:bg-gray-600 active:scale-105 transition dark:focus-visible:outline dark:focus-visible:outline-2 dark:focus-visible:outline-offset-2 dark:focus-visible:outline-amber-300"
         >
           Contact me here <BsArrowRight className="opactity-70  group-hover:translate-x-1 transition" />
         </Link>
         <a
-          className="group bg-white text-black px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110  hover:bg-gray-950 hover:text-white active:scale-105 transition cursor-pointer border border-black/10"
+          className="group bg-white dark:bg-gray-900 text-black dark:text-gray-100 px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110  hover:bg-gray-950 dark:hover:bg-gray-700 hover:text-white active:scale-105 transition cursor-pointer border border-black/10 dark:border-gray-700 dark:focus-visible:outline dark:focus-visible:outline-2 dark:focus-visible:outline-offset-2 dark:focus-visible:outline-amber-300"
           href="/CV.docx"
           download
         >
@@ -96,21 +96,21 @@ export default function Home() {
         <a
           href="https://www.linkedin.com/in/anthony-turner-0207b76b/"
           target="_blank"
-          className="bg-white text-gray-700 p-4 flex items-center gap-2 rounded-full focus:scale-[1.15] hover:text-gray-950 hover:scale-[1.15] active:scale-105 transition cursor-pointer border border-black/10"
+          className="bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 p-4 flex items-center gap-2 rounded-full focus:scale-[1.15] hover:text-gray-950 dark:hover:text-white hover:scale-[1.15] active:scale-105 transition cursor-pointer border border-black/10 dark:border-gray-700"
         >
           <BsLinkedin></BsLinkedin>
         </a>
         <a
           href="https://github.com/anthonyturner"
           target="_blank"
-          className="bg-white text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-110 hover:text-gray-950 hover:scale-[1.15] active:scale-105 transition cursor-pointer border border-black/10"
+          className="bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-110 hover:text-gray-950 dark:hover:text-white hover:scale-[1.15] active:scale-105 transition cursor-pointer border border-black/10 dark:border-gray-700"
         >
           <FaGithubSquare></FaGithubSquare>
         </a>
         <a
           href="https://github.com/anthonybturner"
           target="_blank"
-          className="bg-white text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-110 hover:text-gray-950 hover:scale-[1.15] active:scale-105 transition cursor-pointer border border-black/10"
+          className="bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-110 hover:text-gray-950 dark:hover:text-white hover:scale-[1.15] active:scale-105 transition cursor-pointer border border-black/10 dark:border-gray-700"
         >
           <FaGithubSquare></FaGithubSquare>
         </a>

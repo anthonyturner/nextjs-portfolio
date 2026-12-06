@@ -43,7 +43,7 @@ export default function Certification() {
         <ul className="flex flex-col gap-8">
           {certificationsData.map((certification, index) => (
             <motion.li
-              className="bg-white border border-black/[0.1] rounded-lg p-6 hover:bg-gray-50 transition"
+              className="bg-white dark:bg-gray-900 border border-black/[0.1] dark:border-gray-700 rounded-lg p-6 hover:bg-gray-50 dark:hover:bg-gray-800 transition"
               key={index}
               variants={fadeInAnimVariants}
               initial="initial"
@@ -71,19 +71,19 @@ export default function Certification() {
                     href={certification.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-lg font-semibold text-gray-800 hover:text-amber-600 transition"
+                    className="inline-flex items-center gap-2 text-lg font-semibold text-gray-800 dark:text-gray-100 hover:text-amber-600 dark:hover:text-amber-300 transition"
                   >
                     {certification.title}
                     <FaExternalLinkAlt className="text-sm" />
                   </a>
-                  <p className="text-gray-600 mt-2 leading-relaxed">
+                  <p className="text-gray-600 dark:text-gray-300 mt-2 leading-relaxed">
                     {certification.description}
                   </p>
                   <div className="flex flex-wrap gap-2 mt-4">
                     {certification.tags.map((tag, tagIndex) => (
                       <span
                         key={tagIndex}
-                        className="bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm"
+                        className="bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 px-3 py-1 rounded-full text-sm"
                       >
                         {tag}
                       </span>
@@ -94,7 +94,7 @@ export default function Certification() {
                       <a
                         href={certification.pdfUrl}
                         download
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-amber-600 dark:bg-amber-700 text-white rounded-lg hover:bg-amber-700 dark:hover:bg-amber-800 transition"
                       >
                         <FaDownload className="text-sm" />
                         Download Certificate

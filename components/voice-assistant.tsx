@@ -25,7 +25,7 @@ export function VoiceAssistantNotice() {
     return null
   }
 
-  return <p className="mb-3 text-sm text-gray-700">{voiceAssistantData.privacyNotice}</p>
+  return <p className="mb-3 text-sm text-gray-700 dark:text-gray-300">{voiceAssistantData.privacyNotice}</p>
 }
 
 export function VoiceAssistantLauncher() {

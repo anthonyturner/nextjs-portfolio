@@ -8,12 +8,12 @@ interface ReadmeSummaryProps {
 
 export default function ReadmeSummary({ blocks, url }: ReadmeSummaryProps) {
   return (
-    <details className="mt-4 text-sm leading-relaxed text-gray-700">
+    <details className="mt-4 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
       <summary
         className="
-          w-fit cursor-pointer select-none rounded font-medium text-gray-800
-          hover:text-gray-950
-          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600
+          w-fit cursor-pointer select-none rounded font-medium text-gray-800 dark:text-gray-100
+          hover:text-gray-950 dark:hover:text-white
+          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:focus-visible:outline-amber-300
         "
       >
         From the README
@@ -35,7 +35,7 @@ export default function ReadmeSummary({ blocks, url }: ReadmeSummaryProps) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-blue-700 underline hover:text-blue-800"
+            className="inline-flex items-center gap-1 font-medium text-blue-700 dark:text-blue-300 underline hover:text-blue-800 dark:hover:text-blue-200"
           >
             Read the full README on GitHub
             <FaExternalLinkAlt size={11} aria-hidden="true" />
