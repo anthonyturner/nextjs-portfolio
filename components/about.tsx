@@ -31,7 +31,7 @@ export default function About() {
       </p>
       <p className="mb-3">
         I bring a strong focus on <span className="font-medium">AI-assisted software engineering</span>, using{' '}
-        <span className="font-medium">GitHub Copilot, OpenAI Codex, and prompt engineering</span> to accelerate
+        <span className="font-medium">GitHub Copilot, OpenAI Codex, Claude Code, and prompt engineering</span> to accelerate
         architecture, implementation, debugging, testing, and documentation without sacrificing code quality.{' '}
         <a
           href={`#${codexWorkflowData.sectionId}`}
