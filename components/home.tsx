@@ -53,8 +53,8 @@ export default function Home() {
         <span className="font-semibold">full-stack developer and AI-assisted software engineer</span> with{' '}
         <span className="font-semibold">10+ years</span> delivering enterprise applications. I specialize in{' '}
         <span className="font-semibold">C#, .NET, ASP.NET Core, Angular, TypeScript, SQL Server, and Azure</span>, and I use{' '}
-        <span className="font-semibold">GitHub Copilot, OpenAI Codex, and prompt engineering</span> to accelerate design,
-        implementation, debugging, testing, and delivery.
+        <span className="font-semibold">GitHub Copilot, OpenAI Codex, Claude Code, and prompt engineering</span> to
+        accelerate design, implementation, debugging, testing, and delivery.
       </motion.h1>
       <motion.div
         className="mb-10 px-4 text-base leading-relaxed text-gray-700 dark:text-gray-300"

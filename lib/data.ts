@@ -243,6 +243,7 @@ export const skillsData = [
   "AI Prompt Engineering",
   "GitHub Copilot",
   "OpenAI Codex",
+  "Claude Code",
   "ElevenLabs Voice AI",
   "Conversational AI Agents",
   "Text-to-Speech Integration",
