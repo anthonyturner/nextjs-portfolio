@@ -118,7 +118,12 @@ export default function Project({
           </button>
         )}
         {videoUrl && (
-          <details className="mt-4 text-sm leading-relaxed text-gray-700">
+          <details
+            className="mt-4 text-sm leading-relaxed text-gray-700"
+            onToggle={({ currentTarget }) => {
+              if (!currentTarget.open) currentTarget.querySelector('video')?.pause()
+            }}
+          >
             <summary className={summaryClass}>Watch demo</summary>
             <ProjectVideo src={videoUrl} title={title} poster={videoPosterUrl} caption={videoCaption} />
           </details>
