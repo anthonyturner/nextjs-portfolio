@@ -41,7 +41,7 @@ export default function ImageLightbox({
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="self-end rounded-lg bg-white px-3 py-2 text-sm font-medium text-gray-900 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="self-end rounded-lg bg-white dark:bg-gray-800 px-3 py-2 text-sm font-medium text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white dark:focus-visible:outline-amber-300"
           >
             Close lightbox
           </button>

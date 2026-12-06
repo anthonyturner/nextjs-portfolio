@@ -2,9 +2,11 @@ import Footer from '@/components/footer'
 import Header from '@/components/header'
 import ThemeSwitch from '@/components/theme-switch'
 import ActiveSectionContextProvider from '@/context/active-section-context'
+import { themeStartupScript } from '@/lib/theme'
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import type { JSX } from 'react'
 import { Toaster } from 'react-hot-toast'
 import './globals.css'
 
@@ -49,23 +51,25 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>): JSX.Element {
   return (
-    <html lang="en" className="!scroll-smooth">
-      <body
-        className={`${inter.className}
-      bg-gray-50 text-gray-950 relative ml-4 mr-4 pt-28 sm:pt-36        
-      `}
-      >
-        <div className="bg-[#fbe2e3] absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem]"></div>
-        <div className="bg-[#dbd7fb] absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem]"></div>
+    <html lang="en" className="!scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeStartupScript }} />
+      </head>
+      <body className={`${inter.className} bg-gray-50 text-gray-950 dark:bg-gray-950 dark:text-gray-100 relative ml-4 mr-4 pt-28 sm:pt-36`}>
+        <div className="bg-[#fbe2e3] dark:bg-rose-950/50 absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem]"></div>
+        <div className="bg-[#dbd7fb] dark:bg-violet-950/55 absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem]"></div>
         <ActiveSectionContextProvider>
           <Header />
           {children}
           <Footer />
-          <Toaster position="top-right" />
+          <Toaster
+            position="top-right"
+            toastOptions={{ style: { background: 'var(--toast-background)', color: 'var(--toast-text)' } }}
+          />
         </ActiveSectionContextProvider>
-        <ThemeSwitch></ThemeSwitch>
+        <ThemeSwitch />
         <Analytics />
       </body>
     </html>

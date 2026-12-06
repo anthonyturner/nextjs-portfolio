@@ -8,10 +8,11 @@ export default function SubmitBtn() {
     <button
       className="group flex items-center justify-center gap-2
             h-[3rem] w-[8rem]
-            bg-gray-900
-            border border-gray-900 
+            bg-gray-900 dark:bg-gray-700
+            border border-gray-900 dark:border-gray-500
             text-white rounded-full outline-none transition-all
-            borderBlack hover:bg-gray-950 active:scale-105 disabled:scale-100 disabled:bg-opacity-75"
+            dark:focus-visible:outline dark:focus-visible:outline-2 dark:focus-visible:outline-offset-2 dark:focus-visible:outline-amber-300
+            borderBlack hover:bg-gray-950 dark:hover:bg-gray-600 active:scale-105 disabled:scale-100 disabled:bg-opacity-75"
       type="submit"
       disabled={pending}
     >

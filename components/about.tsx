@@ -35,7 +35,7 @@ export default function About() {
         architecture, implementation, debugging, testing, and documentation without sacrificing code quality.{' '}
         <a
           href={`#${codexWorkflowData.sectionId}`}
-          className="rounded-sm font-medium text-amber-800 underline underline-offset-4 hover:text-amber-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800"
+          className="rounded-sm font-medium text-amber-800 dark:text-amber-300 underline underline-offset-4 hover:text-amber-900 dark:hover:text-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 dark:focus-visible:outline-amber-300"
         >
           {codexWorkflowData.aboutLink}
         </a>

@@ -5,8 +5,9 @@ import { links } from '@/lib/data'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import type { JSX } from 'react'
 
-export default function Header() {
+export default function Header(): JSX.Element {
   const { activeSection, setActiveSection, setTimeOfLastClick } = useActiveSectionContext()
   // The links are home-page sections, so other pages point back to them and mark none active.
   const isHome = usePathname() === '/'
@@ -17,6 +18,7 @@ export default function Header() {
         className="fixed top-0 left-1/2 h-[6rem] w-full 
                     rounded-none border border-white border-opacity-40 bg-white bg-opacity-80 
                     shadow-lg shadow-black/[0.03] backdrop-blur-[0.5rem] lg:top-6 lg:h-[3.25rem] lg:w-[54rem] lg:rounded-full
+                    dark:border-gray-700 dark:bg-gray-900
                    "
         initial={{ y: -100, x: '-50%', opacity: 0 }}
         animate={{ y: 0, x: '-50%', opacity: 1 }}
@@ -36,8 +38,9 @@ export default function Header() {
               animate={{ y: 0, opacity: 1 }} //Animate nav items to move down into view with the header
             >
               <Link
-                className="flex w-full items-center px-3 py-3 hover:text-gray-950 transition
-                dark:text-gray-500 dark:hover:text-gray-300"
+                className={`flex w-full items-center px-3 py-3 hover:text-gray-950 transition
+                dark:hover:text-white dark:focus-visible:outline-amber-300
+                ${isHome && link.name === activeSection ? 'dark:text-white' : 'dark:text-gray-300'}`}
                 href={isHome ? link.hash : `/${link.hash}`}
                 onClick={() => {
                   setActiveSection(link.name)
@@ -49,7 +52,7 @@ export default function Header() {
                 {link.name}
                 {isHome && link.name === activeSection && (
                   <motion.span
-                    className="bg-gray-100 rounded-full absolute inset-0 -z-10"
+                    className="bg-gray-100 rounded-full absolute inset-0 -z-10 dark:bg-gray-700"
                     layoutId="activeSection"
                     transition={{
                       type: 'spring',

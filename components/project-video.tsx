@@ -16,7 +16,7 @@ export default function ProjectVideo({ src, title, poster, caption }: ProjectVid
         aria-label={`Demo video: ${title}`}
         className="
           w-full rounded-lg shadow-2xl bg-black
-          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600
+          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:focus-visible:outline-amber-300
         "
       >
         <source src={src} type="video/mp4" />
@@ -29,7 +29,7 @@ export default function ProjectVideo({ src, title, poster, caption }: ProjectVid
         </p>
       </video>
       {caption && (
-        <figcaption className="mt-2 text-sm leading-relaxed text-gray-600">{caption}</figcaption>
+        <figcaption className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{caption}</figcaption>
       )}
     </figure>
   )

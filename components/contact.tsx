@@ -30,9 +30,9 @@ export default function Contact() {
       }}
     >
       <SectionHeading>Contact Me</SectionHeading>
-      <p className="mb-3 text-gray-700 -mt-6">
+      <p className="mb-3 text-gray-700 dark:text-gray-300 -mt-6">
         Please contact me directly at{' '}
-        <a className="underline" href="mailto:anthonybturner@icloud.com">
+        <a className="underline dark:text-blue-300 dark:hover:text-blue-200" href="mailto:anthonybturner@icloud.com">
           anthonybturner@icloud.com
         </a>{' '}
         or through this form.
@@ -53,7 +53,8 @@ export default function Contact() {
           className="
             h-14 rounded-lg
             p-2
-            bg-gray-50 border border-gray-200
+            bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-500
+            dark:placeholder:text-gray-400 dark:focus-visible:outline-2 dark:focus-visible:outline-offset-2 dark:focus-visible:outline-amber-300
             borderBlack
           "
           name="email"
@@ -64,7 +65,8 @@ export default function Contact() {
           className="
             h-52 my-3 rounded-lg
             p-2
-            bg-gray-50 border border-gray-200
+            bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-500
+            dark:placeholder:text-gray-400 dark:focus-visible:outline-2 dark:focus-visible:outline-offset-2 dark:focus-visible:outline-amber-300
             borderBlack
           "
           name="message"

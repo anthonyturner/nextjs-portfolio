@@ -11,8 +11,8 @@ import ProjectVideo from './project-video'
 import ReadmeSummary from './readme-summary'
 
 const previewLength = 180
-const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700'
-const summaryClass = `w-fit cursor-pointer rounded font-medium text-gray-800 hover:text-gray-950 ${focusRing}`
+const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-300'
+const summaryClass = `w-fit cursor-pointer rounded font-medium text-gray-800 dark:text-gray-100 hover:text-gray-950 dark:hover:text-white ${focusRing}`
 const actionClass = `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors ${focusRing}`
 
 function getDescriptionPreview(description: string): string {
@@ -51,12 +51,12 @@ export default function Project({
         whileInView={shouldReduceMotion ? undefined : { y: [8, 0] }}
         viewport={{ once: true }}
         transition={{ duration: 0.24, ease: 'easeOut' }}
-        className="h-full rounded-lg border border-black/10 bg-gray-100 p-4 wrap-anywhere sm:p-6"
+        className="h-full rounded-lg border border-black/10 dark:border-gray-700 bg-gray-100 dark:bg-gray-900 p-4 wrap-anywhere sm:p-6"
       >
-        <h3 className="text-xl leading-snug font-semibold text-gray-900">{title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-gray-700">{preview}</p>
+        <h3 className="text-xl leading-snug font-semibold text-gray-900 dark:text-gray-100">{title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">{preview}</p>
         {preview !== description && (
-          <details className="mt-2 text-sm leading-relaxed text-gray-700">
+          <details className="mt-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
             <summary className={summaryClass}>Project details</summary>
             <p className="mt-2">{description}</p>
           </details>
@@ -78,7 +78,7 @@ export default function Project({
                 href={github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${actionClass} bg-gray-800 hover:bg-gray-700`}
+                className={`${actionClass} bg-gray-800 dark:bg-gray-700 hover:bg-gray-700 dark:hover:bg-gray-600`}
                 aria-label={`View ${title} on GitHub`}
               >
                 <FaGithub size={16} aria-hidden="true" />
@@ -104,7 +104,7 @@ export default function Project({
             type="button"
             onClick={() => setIsLightboxOpen(true)}
             aria-label={`Enlarge screenshot of ${title}`}
-            className={`relative mt-4 block aspect-video w-full cursor-zoom-in overflow-hidden rounded-lg border border-black/10 bg-white hover:border-gray-500 ${focusRing}`}
+            className={`relative mt-4 block aspect-video w-full cursor-zoom-in overflow-hidden rounded-lg border border-black/10 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-gray-500 dark:hover:border-gray-500 ${focusRing}`}
           >
             <Image
               src={thumbnailUrl}
@@ -119,7 +119,7 @@ export default function Project({
         )}
         {videoUrl && (
           <details
-            className="mt-4 text-sm leading-relaxed text-gray-700"
+            className="mt-4 text-sm leading-relaxed text-gray-700 dark:text-gray-300"
             onToggle={({ currentTarget }) => {
               if (!currentTarget.open) currentTarget.querySelector('video')?.pause()
             }}
@@ -132,7 +132,7 @@ export default function Project({
         {tags.length > 0 && (
           <ul role="list" aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">
             {tags.map((tag, index) => (
-              <li key={index} className="max-w-full rounded-full bg-gray-200 px-3 py-1 text-xs text-gray-800">
+              <li key={index} className="max-w-full rounded-full bg-gray-200 dark:bg-gray-800 px-3 py-1 text-xs text-gray-800 dark:text-gray-100">
                 {tag}
               </li>
             ))}

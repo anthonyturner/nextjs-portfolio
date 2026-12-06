@@ -4,13 +4,13 @@ import { FaArrowLeft, FaExternalLinkAlt, FaGithub } from 'react-icons/fa'
 import ProjectVideo from './project-video'
 
 const focusRing =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600'
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:focus-visible:outline-amber-300'
 
 function BackToProjects() {
   return (
     <Link
       href="/#projects"
-      className={`inline-flex items-center gap-2 rounded text-sm font-medium text-gray-600 hover:text-gray-950 transition ${focusRing}`}
+      className={`inline-flex items-center gap-2 rounded text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition ${focusRing}`}
     >
       <FaArrowLeft size={12} aria-hidden="true" />
       Back to projects
@@ -28,19 +28,19 @@ function Block({ block }: { block: CaseStudyBlock }) {
       <List className={`space-y-2 pl-5 ${block.ordered ? 'list-decimal' : 'list-disc'}`}>
         {block.items.map((item, index) => (
           <li key={index}>
-            {item.lead && <strong className="font-semibold text-gray-900">{item.lead}</strong>} {item.text}
+            {item.lead && <strong className="font-semibold text-gray-900 dark:text-gray-100">{item.lead}</strong>} {item.text}
           </li>
         ))}
       </List>
     )
   }
   return (
-    <div className="overflow-x-auto rounded-lg border border-black/5 bg-gray-100">
+    <div className="overflow-x-auto rounded-lg border border-black/5 dark:border-gray-700 bg-gray-100 dark:bg-gray-900">
       <table className="w-full text-left text-sm">
-        <thead>
-          <tr className="border-b border-black/10">
+        <thead className="dark:bg-gray-800">
+          <tr className="border-b border-black/10 dark:border-gray-700">
             {block.columns.map((column) => (
-              <th key={column} scope="col" className="px-4 py-3 font-semibold text-gray-900">
+              <th key={column} scope="col" className="px-4 py-3 font-semibold text-gray-900 dark:text-gray-100">
                 {column}
               </th>
             ))}
@@ -48,8 +48,8 @@ function Block({ block }: { block: CaseStudyBlock }) {
         </thead>
         <tbody>
           {block.rows.map(([label, detail]) => (
-            <tr key={label} className="border-b border-black/5 last:border-0 align-top">
-              <th scope="row" className="px-4 py-3 font-semibold text-gray-900 whitespace-nowrap">
+            <tr key={label} className="border-b border-black/5 dark:border-gray-700 last:border-0 align-top">
+              <th scope="row" className="px-4 py-3 font-semibold text-gray-900 dark:text-gray-100 whitespace-nowrap">
                 {label}
               </th>
               <td className="px-4 py-3">{detail}</td>
@@ -65,13 +65,13 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
   const { title, byline, summary, projectName, links, builtWith, stats, video, sections, timeline } = caseStudy
 
   return (
-    <article className="mb-20 w-full max-w-[45rem] leading-relaxed text-gray-700">
+    <article className="mb-20 w-full max-w-[45rem] leading-relaxed text-gray-700 dark:text-gray-300">
       <BackToProjects />
 
       <header className="mt-8">
-        <p className="text-sm font-semibold uppercase tracking-wider text-amber-700">Case study · {projectName}</p>
-        <h1 className="mt-2 text-3xl font-semibold leading-tight text-gray-950 sm:text-4xl">{title}</h1>
-        <p className="mt-3 text-sm text-gray-600">{byline}</p>
+        <p className="text-sm font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">Case study · {projectName}</p>
+        <h1 className="mt-2 text-3xl font-semibold leading-tight text-gray-950 dark:text-gray-100 sm:text-4xl">{title}</h1>
+        <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">{byline}</p>
         <div className="mt-6 flex flex-wrap gap-4">
           {links.map(({ label, href, kind }) => (
             <a
@@ -80,7 +80,7 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
               target="_blank"
               rel="noopener noreferrer"
               className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white transition ${
-                kind === 'github' ? 'bg-gray-800 hover:bg-gray-700' : 'bg-blue-600 hover:bg-blue-700'
+                kind === 'github' ? 'bg-gray-800 dark:bg-gray-700 hover:bg-gray-700 dark:hover:bg-gray-600' : 'bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800'
               } ${focusRing}`}
             >
               {kind === 'github' ? (
@@ -96,7 +96,7 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
           {builtWith.map((item) => (
             <li
               key={item}
-              className="rounded-full bg-black/[0.7] px-3 py-1 text-[0.6rem] uppercase tracking-wider text-white"
+              className="rounded-full bg-black/[0.7] dark:bg-gray-800 px-3 py-1 text-[0.6rem] uppercase tracking-wider text-white"
             >
               {item}
             </li>
@@ -105,7 +105,7 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
       </header>
 
       <section className="mt-12">
-        <h2 className="mb-4 text-2xl font-semibold text-gray-950">
+        <h2 className="mb-4 text-2xl font-semibold text-gray-950 dark:text-gray-100">
           In one paragraph
         </h2>
         <p>{summary}</p>
@@ -113,10 +113,10 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
           {stats.map(({ value, label }) => (
             <div
               key={label}
-              className="flex flex-col-reverse rounded-lg border border-black/5 bg-gray-100 p-4"
+              className="flex flex-col-reverse rounded-lg border border-black/5 dark:border-gray-700 bg-gray-100 dark:bg-gray-900 p-4"
             >
-              <dt className="mt-1 text-xs leading-snug text-gray-600">{label}</dt>
-              <dd className="text-2xl font-semibold text-gray-950">{value}</dd>
+              <dt className="mt-1 text-xs leading-snug text-gray-600 dark:text-gray-300">{label}</dt>
+              <dd className="text-2xl font-semibold text-gray-950 dark:text-gray-100">{value}</dd>
             </div>
           ))}
         </dl>
@@ -125,7 +125,7 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
 
       {sections.map(({ heading, blocks }) => (
         <section key={heading} className="mt-12">
-          <h2 className="mb-4 text-2xl font-semibold text-gray-950">{heading}</h2>
+          <h2 className="mb-4 text-2xl font-semibold text-gray-950 dark:text-gray-100">{heading}</h2>
           <div className="space-y-4">
             {blocks.map((block, index) => (
               <Block key={index} block={block} />
@@ -135,7 +135,7 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
       ))}
 
       <section className="mt-12">
-        <h2 className="mb-4 text-2xl font-semibold text-gray-950">Timeline</h2>
+        <h2 className="mb-4 text-2xl font-semibold text-gray-950 dark:text-gray-100">Timeline</h2>
         <p>{timeline}</p>
       </section>
 
