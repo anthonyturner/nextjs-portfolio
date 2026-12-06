@@ -1,13 +1,28 @@
 'use client'
-import { motion, useScroll, useTransform } from 'framer-motion'
+
+import type { Project as ProjectProps } from '@/lib/types'
+import { motion, useReducedMotion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import type { Project as ProjectProps } from '@/lib/types'
-import { useRef, useState } from 'react'
+import { useState, type JSX } from 'react'
 import { FaBookOpen, FaExternalLinkAlt, FaGithub } from 'react-icons/fa'
 import ImageLightbox from './image-lightbox'
 import ProjectVideo from './project-video'
 import ReadmeSummary from './readme-summary'
+
+const previewLength = 180
+const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700'
+const summaryClass = `w-fit cursor-pointer rounded font-medium text-gray-800 hover:text-gray-950 ${focusRing}`
+const actionClass = `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors ${focusRing}`
+
+function getDescriptionPreview(description: string): string {
+  if (description.length <= previewLength) return description
+
+  const excerpt = description.slice(0, previewLength + 1)
+  const wordBoundary = excerpt.search(/\s+\S*$/u)
+  const end = wordBoundary > 0 ? wordBoundary : previewLength
+  return `${description.slice(0, end)}…`
+}
 
 export default function Project({
   title,
@@ -23,100 +38,38 @@ export default function Project({
   readmeSummary,
   readmeUrl,
   caseStudyUrl,
-}: ProjectProps) {
-  const ref = useRef<HTMLDivElement>(null)
+}: ProjectProps): JSX.Element {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['0 1', '1.33 1'],
-  })
-  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.8, 1])
-  const opacityProgress = useTransform(scrollYProgress, [0, 1], [0.6, 1])
+  const shouldReduceMotion = useReducedMotion()
+  const preview = getDescriptionPreview(description)
+  const fullSizeImage = imageUrl ?? thumbnailUrl
+
   return (
     <>
-      <motion.div
-        ref={ref}
-        style={{ scale: scaleProgress, opacity: opacityProgress }}
-        className="group even:pl-2 mb-3 sm:mb-8 last:m-0"
+      <motion.article
+        initial={false}
+        whileInView={shouldReduceMotion ? undefined : { y: [8, 0] }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.24, ease: 'easeOut' }}
+        className="h-full rounded-lg border border-black/10 bg-gray-100 p-4 wrap-anywhere sm:p-6"
       >
-        <section
-          className="
-          relative overflow-hidden
-          max-w-[42rem] 
-          mb-3 last:mb-0
-          sm:mb-8 sm:h-auto
-          bg-gray-100 border border-black/5 rounded-lg
-          hover:bg-gray-200 transition
-          p-4 sm:p-8
-        "
-        >
-          {!videoUrl && thumbnailUrl && (
-            <button
-              onClick={() => setIsLightboxOpen(true)}
-              className="
-                w-full sm:float-right sm:w-64 sm:ml-4 sm:mb-4
-                rounded-lg shadow-2xl mb-4 sm:mb-0
-                group-hover:-translate-x-3 group-hover:translate-y-3 group-hover:-rotate-2 group-hover:scale-[1.04]
-                transition-all duration-300
-                cursor-pointer hover:opacity-90
-                bg-none border-none p-0
-              "
-            >
-              <Image
-                src={thumbnailUrl}
-                alt="Project I worked on"
-                // String images come from a repo's portfolio.json: no intrinsic
-                // size, and a remote host that isn't in images.remotePatterns.
-                {...(typeof thumbnailUrl === 'string' && {
-                  width: 1200,
-                  height: 600,
-                  unoptimized: thumbnailUrl.startsWith('http'),
-                })}
-                quality={95}
-                className="rounded-lg"
-              />
-            </button>
-          )}
-          <h3 className="text-2xl font-semibold">{title}</h3>
-          <p className="mt-2 leading-relaxed text-gray-700">{description}</p>
-          {readmeSummary && <ReadmeSummary blocks={readmeSummary} url={readmeUrl} />}
-          {videoUrl && (
-            <ProjectVideo
-              src={videoUrl}
-              title={title}
-              poster={videoPosterUrl}
-              caption={videoCaption}
-            />
-          )}
-          <ul className="flex flex-wrap mt-4 gap-2">
-            {tags?.map((tag, index) => (
-              <li
-                className="
-                  px-3 py-1
-                  text-[0.5rem] uppercase tracking-wider
-                  bg-black/[0.7] text-white rounded-full
-                  hover:bg-amber-600
-                "
-                key={index}
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-4 mt-8 clear-both">
+        <h3 className="text-xl leading-snug font-semibold text-gray-900">{title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-gray-700">{preview}</p>
+        {preview !== description && (
+          <details className="mt-2 text-sm leading-relaxed text-gray-700">
+            <summary className={summaryClass}>Project details</summary>
+            <p className="mt-2">{description}</p>
+          </details>
+        )}
+        {(caseStudyUrl || github || website) && (
+          <div className="mt-4 flex flex-wrap gap-2">
             {caseStudyUrl && (
               <Link
                 href={caseStudyUrl}
-                className="
-                  flex items-center gap-2 px-3 py-2
-                  text-sm font-medium
-                  bg-amber-700 text-white rounded-lg
-                  hover:bg-amber-800 transition
-                  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600
-                "
+                className={`${actionClass} bg-amber-700 hover:bg-amber-800`}
                 aria-label={`Read the ${title} case study`}
               >
-                <FaBookOpen size={15} />
+                <FaBookOpen size={15} aria-hidden="true" />
                 Case study
               </Link>
             )}
@@ -125,15 +78,10 @@ export default function Project({
                 href={github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="
-                  flex items-center gap-2 px-3 py-2
-                  text-sm font-medium
-                  bg-gray-800 text-white rounded-lg
-                  hover:bg-gray-700 transition
-                "
-                aria-label="View on GitHub"
+                className={`${actionClass} bg-gray-800 hover:bg-gray-700`}
+                aria-label={`View ${title} on GitHub`}
               >
-                <FaGithub size={16} />
+                <FaGithub size={16} aria-hidden="true" />
                 GitHub
               </a>
             )}
@@ -142,27 +90,63 @@ export default function Project({
                 href={website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="
-                  flex items-center gap-2 px-3 py-2
-                  text-sm font-medium
-                  bg-blue-600 text-white rounded-lg
-                  hover:bg-blue-700 transition
-                "
-                aria-label="Visit website"
+                className={`${actionClass} bg-blue-700 hover:bg-blue-800`}
+                aria-label={`Visit website for ${title}`}
               >
-                <FaExternalLinkAlt size={14} />
+                <FaExternalLinkAlt size={14} aria-hidden="true" />
                 Website
               </a>
             )}
           </div>
-        </section>
-      </motion.div>
-      <ImageLightbox
-        isOpen={isLightboxOpen}
-        imageUrl={typeof imageUrl === 'string' ? imageUrl : (typeof thumbnailUrl === 'string' ? thumbnailUrl : thumbnailUrl?.src || '')}
-        title={title}
-        onClose={() => setIsLightboxOpen(false)}
-      />
+        )}
+        {thumbnailUrl && (
+          <button
+            type="button"
+            onClick={() => setIsLightboxOpen(true)}
+            aria-label={`Enlarge screenshot of ${title}`}
+            className={`relative mt-4 block aspect-video w-full cursor-zoom-in overflow-hidden rounded-lg border border-black/10 bg-white hover:border-gray-500 ${focusRing}`}
+          >
+            <Image
+              src={thumbnailUrl}
+              alt=""
+              fill
+              sizes="(min-width: 880px) 22rem, (min-width: 768px) 44vw, 90vw"
+              unoptimized={typeof thumbnailUrl === 'string' && thumbnailUrl.startsWith('http')}
+              quality={95}
+              className="object-contain"
+            />
+          </button>
+        )}
+        {videoUrl && (
+          <details
+            className="mt-4 text-sm leading-relaxed text-gray-700"
+            onToggle={({ currentTarget }) => {
+              if (!currentTarget.open) currentTarget.querySelector('video')?.pause()
+            }}
+          >
+            <summary className={summaryClass}>Watch demo</summary>
+            <ProjectVideo src={videoUrl} title={title} poster={videoPosterUrl} caption={videoCaption} />
+          </details>
+        )}
+        {readmeSummary && <ReadmeSummary blocks={readmeSummary} url={readmeUrl} />}
+        {tags.length > 0 && (
+          <ul role="list" aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">
+            {tags.map((tag, index) => (
+              <li key={index} className="max-w-full rounded-full bg-gray-200 px-3 py-1 text-xs text-gray-800">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+      </motion.article>
+      {fullSizeImage && (
+        <ImageLightbox
+          isOpen={isLightboxOpen}
+          imageUrl={typeof fullSizeImage === 'string' ? fullSizeImage : fullSizeImage.src}
+          title={title}
+          onClose={() => setIsLightboxOpen(false)}
+        />
+      )}
     </>
   )
 }
