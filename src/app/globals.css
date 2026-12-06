@@ -9,3 +9,7 @@ body {
     BlinkMacSystemFont,
     sans-serif !important;
 }
+
+html:has(#codex-workflow:target) {
+  scroll-behavior: auto !important;
+}

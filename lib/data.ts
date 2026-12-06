@@ -356,6 +356,49 @@ export const designData: Design = {
   ],
 };
 
+export const codexWorkflowData = {
+  sectionId: "codex-workflow",
+  aboutLink: "See how I work with Codex",
+  heading: "How I work with Codex",
+  intro:
+    "I’m developing a workflow that uses Codex and specialized agents to plan, design, build, and verify software. One lead chat owns the outcome from the first plan through implementation, quality checks, fixes, and review.",
+  stages: [
+    {
+      title: "Scope the work",
+      description: "The lead weighs scope, uncertainty, risk, and available checks before deciding what to delegate.",
+    },
+    {
+      title: "Assign focused work",
+      description: "Each agent gets a defined piece of work. Independent tasks can run in parallel, with one agent editing a given file at a time.",
+    },
+    {
+      title: "Verify and review",
+      description: "Agents pass along findings, attempted approaches, and check results. I require the relevant checks to pass before calling the work complete.",
+    },
+  ],
+  selectionHeading: "Choosing the right agent",
+  selection:
+    "I use Luna for small, well-understood edits, Sol for everyday engineering, and Terra to review layouts and screenshots. Complex logic calls for a higher-effort investigation. I consider Astra when an investigation stalls, evidence conflicts, or the architecture is demanding. Routine work returns to economical defaults.",
+  escalation:
+    "Escalation depends on agent judgment and observable results. Some difficult tasks can still go unflagged. Permission failures, unavailable tools, network errors, and missing requirements each need their underlying blocker resolved.",
+  assignmentsHeading: "Current model assignments",
+  assignmentsIntro: "These are my current model and effort settings. They can evolve as I refine the workflow.",
+  assignments: [
+    { role: "Orchestrator / team lead", model: "GPT-6.2 Sol", effort: "Medium" },
+    { role: "Developer", model: "GPT-6.2 Sol", effort: "Medium" },
+    { role: "QA / code reviewer", model: "GPT-6.2 Sol", effort: "Medium" },
+    { role: "UI designer / implementation", model: "GPT-6.2 Sol", effort: "Medium" },
+    { role: "Visual QA", model: "GPT-6.1 Terra", effort: "Medium" },
+    { role: "Small, clearly defined edits", model: "GPT-6 Luna", effort: "High" },
+    { role: "Deeper investigation", model: "GPT-6.2 Sol", effort: "High" },
+    { role: "Complex architecture/debugging", model: "GPT-6.2 Astra", effort: "High" },
+  ],
+  routing:
+    "Codex can select subagents automatically where it supports that routing. Changing the model in the running lead chat may require manual selection.",
+  status:
+    "I’ve installed and syntax-checked this configuration. Automatic escalation has yet to be demonstrated on a real development task.",
+} as const;
+
 export const learningVideosData: readonly LearningVideo[] = [
   {
     title: "LIVE: Uncle Bob on Software Fundamentals in the Age of AI",

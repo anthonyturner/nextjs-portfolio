@@ -1,5 +1,6 @@
 import About from '@/components/about'
 import Certifications from '@/components/certifications'
+import CodexWorkflow from '@/components/codex-workflow'
 import Contact from '@/components/contact'
 import Design from '@/components/design'
 import Experience from '@/components/experience'
@@ -32,6 +33,8 @@ export default async function Page() {
       <Experience />
       <SectionDivider />
       <Design />
+      <SectionDivider />
+      <CodexWorkflow />
       <SectionDivider />
       <Learning />
       <SectionDivider />
