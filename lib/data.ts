@@ -15,9 +15,7 @@ import solidImg from "@/public/images/certifications/solid.png";
 import crewBridgeImg from "@/public/images/crew-bridge.png";
 import marvelRivalsAppThumb from "@/public/images/marvel-rivals-site-thumb.png";
 import marvelRivalsAppImg from "@/public/images/marvel-rivals-site.png";
-import modernStackImg from "@/public/images/modern-stack-solutions.png";
 import corpcommentImg from "@/public/images/navy-project-main.jpg";
-import portfolioImg from "@/public/images/portfolio-website.png";
 import reactMovieDatabaseAppImg from "@/public/images/react-movie-database.png";
 import rivalsPulseVoiceDemoPoster from "@/public/images/rivals-pulse-voice-demo-poster.jpg";
 import rivalsPulseThumb from "@/public/images/rivals-pulse-thumb.jpg";
@@ -207,24 +205,11 @@ export const projectsData = [
     thumbnailUrl: corpcommentImg,
   },
   {
-    title: "Personal Portfolio Website (alternative)",
+    title: "Turner Software & Design",
     description:
-      "A production-focused portfolio experience built with Angular and TypeScript to showcase architecture, engineering depth, and AI-assisted delivery practices. Uses modular components, strict typing, and clean abstractions to keep the codebase maintainable while enabling rapid feature evolution.",
-    tags: ["Angular", "TypeScript", "SCSS", "RxJS", "Angular Signals", "Vercel"],
-    imageUrl: portfolioImg,
-    thumbnailUrl: portfolioImg,
-    github: "https://github.com/anthonybturner/software-dev-portfolio",
-    website: "https://anthonybturner.vercel.app/",
-  },
-  {
-    title: "Modern Stack Solutions",
-    description:
-      "A comprehensive business website showcasing modern web development services and solutions. Built with Angular and TypeScript for dynamic functionality and responsive design. Features service portfolios, client testimonials, project showcases, and contact integration. Demonstrates full-stack development capabilities with modern Angular architecture and component-based design.",
-    tags: ["Angular", "TypeScript", "CSS3", "Business Website", "Professional Services", "Component Architecture"],
-    imageUrl: modernStackImg,
-    thumbnailUrl: modernStackImg,
-    github: "https://github.com/anthonybturner/modern-stack-solutions",
-    website: "https://modern-stack-solutions.vercel.app/",
+      "My business website for designing and building websites, web apps, mobile apps, and desktop software. It outlines my services and pricing and highlights recent projects.",
+    tags: ["Web Development", "Mobile Apps", "Desktop Software"],
+    website: "https://turner-software-design.vercel.app/",
   },
   {
     title: "React Movie Database",
