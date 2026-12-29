@@ -760,7 +760,6 @@ const observatoryCaseStudy: CaseStudy = {
     "pr-starmap started 22 Sep 2026. Observatory's first PR merged 25 Sep, feature parity arrived 29 Sep, and pr-starmap was archived 29 Sep.",
 };
 
-// Figures come from git and gh for anthonyturner/rivals_pulse (desktop app) and
 const rivalsPulseBoardDemo = {
   kind: "video",
   title: "RivalsPulse Board concept",
@@ -776,6 +775,7 @@ const rivalsPulseBoardSocialImage = {
   alt: "RivalsPulse Board concept on a desk beneath a monitor, displaying sample match results",
 } as const;
 
+// Figures come from git and gh for anthonyturner/rivals_pulse (desktop app) and
 // anthonyturner/rivals-pulse-web (web app), as of 30 Sep 2026. The desktop repo is
 // private: cite counts, dates and features only, never its code, and never link it.
 const rivalsPulseCaseStudy: CaseStudy = {
