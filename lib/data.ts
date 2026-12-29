@@ -17,6 +17,8 @@ import marvelRivalsAppThumb from "@/public/images/marvel-rivals-site-thumb.png";
 import marvelRivalsAppImg from "@/public/images/marvel-rivals-site.png";
 import corpcommentImg from "@/public/images/navy-project-main.jpg";
 import reactMovieDatabaseAppImg from "@/public/images/react-movie-database.png";
+import rivalsPulseBoardConcept from "@/public/images/rivals-pulse-board-concept.webp";
+import rivalsPulseBoardEnclosure from "@/public/images/rivals-pulse-board-enclosure.webp";
 import rivalsPulseVoiceDemoPoster from "@/public/images/rivals-pulse-voice-demo-poster.jpg";
 import rivalsPulseThumb from "@/public/images/rivals-pulse-thumb.jpg";
 import rivalsPulseImg from "@/public/images/rivals-pulse.png";
@@ -162,6 +164,15 @@ export const projectsData = [
     website: "https://www.rivalspulse.com/",
     repo: "anthonyturner/rivals-pulse-web",
     caseStudyUrl: "/case-studies/rivals-pulse",
+  },
+  {
+    title: "RivalsPulse Board",
+    description:
+      "An in-progress hardware project for a 12-player desk scoreboard, combining a Raspberry Pi 5, a widescreen touchscreen, and an enclosure designed for 3D printing.",
+    tags: ["Computer Engineering", "Raspberry Pi 5", "Qt Quick / QML", "CAD", "3D Printing"],
+    imageUrl: rivalsPulseBoardConcept,
+    thumbnailUrl: rivalsPulseBoardConcept,
+    caseStudyUrl: "/case-studies/rivalspulse-board",
   },
   {
     title: "Rivals Pulse - Marvel Rivals Overwolf App (available soon on appstore)",
@@ -996,4 +1007,114 @@ const rivalsPulseCaseStudy: CaseStudy = {
     "The desktop app's first commit was 25 Nov 2025. The web app started 4 Jun 2026 and first reached production on 15 Jun. The issue-first workflow began 16 Jul, the web app took the Rivals Pulse name on 30 Jul, and the voice assistant merged 22 Sep. The desktop app is at version 1.0 and not yet released on the Overwolf store.",
 };
 
-export const caseStudies: readonly CaseStudy[] = [observatoryCaseStudy, rivalsPulseCaseStudy];
+const rivalsPulseBoardCaseStudy: CaseStudy = {
+  slug: "rivalspulse-board",
+  title: "Designing a touchscreen scoreboard for RivalsPulse",
+  byline: "Anthony Turner · Hardware project in progress",
+  projectName: "RivalsPulse Board",
+  metaDescription:
+    "An in-progress computer engineering case study by Anthony Turner on designing a Raspberry Pi touchscreen scoreboard, a 3D-printed enclosure, and a USB match-data connection.",
+  summary:
+    "I’m designing a dedicated desk display for the RivalsPulse match scoreboard so players can glance at both teams while keeping the game on their main monitor. I selected the display and computer, worked through power and data connections, and prepared enclosure and interface-animation briefs. The design now needs a bench prototype to check that the electronics, software, and printed parts work together.",
+  links: [
+    { label: "RivalsPulse software", href: "https://rivalspulse.com/", kind: "website" },
+    { label: "Waveshare display documentation", href: "https://docs.waveshare.net/12.3-DSI-TOUCH-A/", kind: "website" },
+  ],
+  socialImage: {
+    url: rivalsPulseBoardConcept.src,
+    width: rivalsPulseBoardConcept.width,
+    height: rivalsPulseBoardConcept.height,
+    alt: "Concept render of a wide RivalsPulse scoreboard beneath a gaming monitor",
+  },
+  builtWith: ["Raspberry Pi 5", "DSI touchscreen", "Raspberry Pi OS", "Qt Quick / QML", "CAD", "PETG"],
+  technologiesLabel: "Selected and planned technologies",
+  stats: [
+    { value: "12.3″", label: "Waveshare touchscreen" },
+    { value: "1920 × 720", label: "display resolution" },
+    { value: "12", label: "players in one view" },
+    { value: "4 GB", label: "Pi 5 prototype baseline" },
+  ],
+  cover: {
+    src: rivalsPulseBoardConcept,
+    alt: "A slim RivalsPulse concept display on a desk showing six player rows per team beneath a gaming monitor",
+    caption: "Desk concept render with sample match data.",
+  },
+  sections: [
+    {
+      heading: "Choosing the electronics",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "I chose the Waveshare 12.3-DSI-TOUCH-A touch display because its 8:3 landscape format makes room for two six-player tables while keeping the case low. The Raspberry Pi 5 mounts behind the display at the factory M2.5 mounting points. A Display Serial Interface (DSI) ribbon carries video from the Pi to the screen, and the included GPIO power lead supplies the display from the Pi. The prototype plan uses a 27 W USB-C supply, a Pi Active Cooler and a microSD boot card.",
+        },
+      ],
+    },
+    {
+      heading: "From match data to the touchscreen",
+      blocks: [
+        {
+          kind: "flow",
+          label: "Planned match-data path",
+          steps: [
+            { heading: "Windows + Overwolf", text: "The RivalsPulse companion reads the available match stats and prepares a full scoreboard update." },
+            { heading: "USB serial to the Pi", text: "A planned USB serial link carries scoreboard data. The Pi has a separate USB-C power supply for the prototype." },
+            { heading: "Qt Quick over DSI", text: "The Pi renders the interface locally and drives the widescreen touchscreen over its DSI ribbon." },
+          ],
+        },
+        {
+          kind: "paragraph",
+          text: "The planned app starts full-screen on 64-bit Raspberry Pi OS. It opens with an animated pulse, then shows the connection status and a waiting or demo view. During a match it can switch between the 12-player scoreboard and My Stats, then show final results. On reconnect, the plan is to send the full scoreboard first so the display can recover even if it missed an update. The USB link and app behavior still need bench verification.",
+        },
+      ],
+    },
+    {
+      heading: "Making the parts",
+      blocks: [
+        {
+          kind: "image",
+          image: {
+            src: rivalsPulseBoardEnclosure,
+            alt: "Rear enclosure plan showing a Pi on factory fixings, cover rails, display connectors, a vent and microSD hatch",
+            caption: "Rear assembly concept. The Pi mounts to the display. Printed rails support the removable, vented cover.",
+          },
+        },
+        {
+          kind: "list",
+          ordered: true,
+          items: [
+            {
+              lead: "Measure the assembled parts.",
+              text: "Use the Waveshare and Pi drawings for the front glass and screw locations. Check how much depth the cooler, plugs and DSI ribbon need, plus the reach to the power button and microSD slot.",
+            },
+            {
+              lead: "Model the enclosure around those measurements.",
+              text: "Plan a frame that keeps pressure off the glass, a stand braced to the frame, and a vented rear cover that comes off for service. Group the port openings around the actual cable path and leave access to the microSD without removing the display.",
+            },
+            {
+              lead: "Split the PETG parts to fit the printer.",
+              text: "The display glass is 322.63 mm wide, so the planned frame and cover use keyed sections sized for the Neptune 4 Plus’s 320 mm bed. Start with a small bezel corner and test pieces for the screw boss and port cutout before printing the full case.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "How I’ll verify the prototype",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            { lead: "Electronics.", text: "Check touch at the corners, run at normal brightness with the cover on, and watch for overheating or undervoltage." },
+            { lead: "Mechanical fit.", text: "Check that the cover comes off cleanly, cables have room to bend, and the stand stays stable during taps and cable insertion." },
+            { lead: "Software.", text: "Start from a cold boot, unplug and reconnect USB during a match, and verify that the board recovers the current score." },
+            { lead: "Repeatability.", text: "Record the print settings, hardware revisions and assembly steps so a small pilot can use the same build checks." },
+          ],
+        },
+      ],
+    },
+  ],
+  timeline:
+    "Complete so far: component selection, desk concept renders, an enclosure design handoff based on manufacturer drawings, and a storyboard for the startup and match screens. Next: verify the Pi and display on the bench, measure the assembled hardware, and print the fit checks. The case, on-device app, and USB data connection are still in development.",
+};
+
+export const caseStudies: readonly CaseStudy[] = [observatoryCaseStudy, rivalsPulseCaseStudy, rivalsPulseBoardCaseStudy];
