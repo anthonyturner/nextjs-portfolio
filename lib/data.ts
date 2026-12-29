@@ -18,6 +18,10 @@ import marvelRivalsAppImg from "@/public/images/marvel-rivals-site.png";
 import corpcommentImg from "@/public/images/navy-project-main.jpg";
 import reactMovieDatabaseAppImg from "@/public/images/react-movie-database.png";
 import rivalsPulseBoardConcept from "@/public/images/rivals-pulse-board-concept.webp";
+import rivalsPulseBoardDemoDesk from "@/public/images/rivals-pulse-board-demo-desk.jpg";
+import rivalsPulseBoardDemoLive from "@/public/images/rivals-pulse-board-demo-live.jpg";
+import rivalsPulseBoardDemoStats from "@/public/images/rivals-pulse-board-demo-stats.jpg";
+import rivalsPulseBoardDemoVictory from "@/public/images/rivals-pulse-board-demo-victory.jpg";
 import rivalsPulseBoardEnclosure from "@/public/images/rivals-pulse-board-enclosure.webp";
 import rivalsPulseVoiceDemoPoster from "@/public/images/rivals-pulse-voice-demo-poster.jpg";
 import rivalsPulseThumb from "@/public/images/rivals-pulse-thumb.jpg";
@@ -771,10 +775,10 @@ const rivalsPulseCaseStudy: CaseStudy = {
     { label: "Web app source on GitHub", href: "https://github.com/anthonyturner/rivals-pulse-web", kind: "github" },
   ],
   socialImage: {
-    url: "/images/rivals-pulse-voice-demo-poster.jpg",
-    width: 1280,
-    height: 720,
-    alt: "Marvel Rivals hero select, where the recorded voice-assistant session begins",
+    url: "/images/rivals-pulse-board-demo-social.jpg",
+    width: 1200,
+    height: 630,
+    alt: "RivalsPulse Board concept on a desk beneath a monitor, displaying sample match results",
   },
   summary:
     "Rivals Pulse is a companion for the game Marvel Rivals, in two parts. The desktop app runs inside the game through Overwolf: it reads live match events and draws a heads-up display of rosters, stats and match state, and a voice assistant answers questions out loud mid-match without the player leaving the game. The web app at rivalspulse.com is a coaching site with hero guides, counters, a team builder and meta reports, and it doubles as the data service the desktop app reads from. I built both on my own, directing AI coding agents through tracked issues, pull requests and reviews: 261 merged pull requests and about 1,910 automated tests on the desktop app, and 85 production releases of the web app.",
@@ -796,13 +800,55 @@ const rivalsPulseCaseStudy: CaseStudy = {
     { value: "16", label: "Overwolf windows: a dashboard and 15 overlays" },
     { value: "85", label: "production releases of the web app" },
   ],
-  video: {
-    src: "/videos/rivals-pulse-voice-demo.mp4",
-    poster: "/images/rivals-pulse-voice-demo-poster.jpg",
-    caption:
-      "Unedited match capture of the voice assistant in use. Turn sound on: the assistant is heard rather than shown, so the spoken questions and its replies are the demo.",
-  },
   sections: [
+    {
+      heading: "RivalsPulse Board concept",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "I’m exploring a dedicated desk display for the Rivals Pulse scoreboard. This concept animation uses sample match data to show how the board could present an in-match update, personal stats, and the final result.",
+        },
+        {
+          kind: "video",
+          title: "RivalsPulse Board concept",
+          src: "/videos/rivals-pulse-board-hero-demo.mp4",
+          poster: "/images/rivals-pulse-board-demo-live.jpg",
+          caption: "Silent, 30-second concept animation. The 12-player scoreboard updates to 2–1 with Nova highlighted. My Stats opens to show Nova’s 15/4/7 K/D/A and nine final hits. The board switches to a 3–1 Victory result, then the camera pulls back to show the display under a monitor.",
+        },
+        {
+          kind: "image",
+          image: {
+            src: rivalsPulseBoardDemoLive,
+            alt: "Board concept showing two six-player rosters with hero portraits and Nova highlighted",
+            caption: "In-match update. The sample scoreboard shows a 2–1 lead and keeps the player’s row easy to find.",
+          },
+        },
+        {
+          kind: "image",
+          image: {
+            src: rivalsPulseBoardDemoStats,
+            alt: "My Stats screen with Nova’s hero portrait, K/D/A, and final hits in large tiles",
+            caption: "My Stats. The personal view gives the player’s key numbers more room.",
+          },
+        },
+        {
+          kind: "image",
+          image: {
+            src: rivalsPulseBoardDemoVictory,
+            alt: "Match Results screen labeled Victory with a 3–1 score and final stats for both teams",
+            caption: "Victory. The sample results return to a two-team comparison after the match.",
+          },
+        },
+        {
+          kind: "image",
+          image: {
+            src: rivalsPulseBoardDemoDesk,
+            alt: "Rendered scoreboard beneath a desktop monitor, behind a keyboard",
+            caption: "Desk concept. The final shot shows the intended placement of the display.",
+          },
+        },
+      ],
+    },
     {
       heading: "The product",
       blocks: [
@@ -891,6 +937,13 @@ const rivalsPulseCaseStudy: CaseStudy = {
               text: "The overlay treats other players' data conservatively, following the publisher's rules for overlays as the project understands them. That approach is written down once as a decision record and enforced in what the assistant will answer.",
             },
           ],
+        },
+        {
+          kind: "video",
+          title: "Rivals Pulse voice assistant",
+          src: "/videos/rivals-pulse-voice-demo.mp4",
+          poster: "/images/rivals-pulse-voice-demo-poster.jpg",
+          caption: "Unedited match capture of the voice assistant in use. Turn sound on: the assistant is heard rather than shown, so the spoken questions and its replies are the demo.",
         },
       ],
     },
