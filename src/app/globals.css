@@ -3,6 +3,14 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+html {
+  scroll-padding-top: var(--portfolio-header-height, 6rem);
+}
+
+main > section[id] {
+  scroll-margin-top: 1rem;
+}
+
 :root {
   color-scheme: light;
   --toast-background: #fff;
