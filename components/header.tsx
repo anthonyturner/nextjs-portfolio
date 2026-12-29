@@ -10,6 +10,46 @@ import { useLayoutEffect, useRef, type JSX } from 'react'
 const navLink =
   'relative block whitespace-nowrap rounded-full px-2 py-1.5 leading-4 hover:text-gray-950 transition dark:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-600 dark:focus-visible:outline-amber-300 lg:px-3 lg:py-2'
 
+function alignInitialFragment(header: HTMLElement): (() => void) | undefined {
+  if (!window.location.hash) return
+
+  const initialUrl = window.location.href
+  const controller = new AbortController()
+  const { signal } = controller
+  let frame: number | undefined
+  const cancel = () => {
+    controller.abort()
+    if (frame !== undefined) window.cancelAnimationFrame(frame)
+  }
+
+  for (const event of ['pointerdown', 'wheel', 'keydown', 'resize', 'hashchange', 'popstate']) {
+    window.addEventListener(event, cancel, { passive: true, signal })
+  }
+
+  const align = () => {
+    void document.fonts.ready.then(() => {
+      if (signal.aborted) return
+
+      frame = window.requestAnimationFrame(() => {
+        const target = document.querySelector('main > section:target')
+        if (target && window.location.href === initialUrl) {
+          const top = target.getBoundingClientRect().top
+          if (top < header.getBoundingClientRect().bottom || top >= window.innerHeight) {
+            target.scrollIntoView({ behavior: 'instant', block: 'start' })
+          }
+        }
+        cancel()
+      })
+    }, cancel)
+  }
+
+  // Fonts and the wrapped header can shift a fragment after the browser first scrolls to it.
+  if (document.readyState === 'complete') align()
+  else window.addEventListener('load', align, { once: true, signal })
+
+  return cancel
+}
+
 export default function Header(): JSX.Element {
   const { activeSection, setActiveSection, setTimeOfLastClick } = useActiveSectionContext()
   const headerRef = useRef<HTMLElement>(null)
@@ -29,8 +69,10 @@ export default function Header(): JSX.Element {
     const observer = new ResizeObserver(updateScrollOffset)
     updateScrollOffset()
     observer.observe(header)
+    const cancelInitialAlignment = alignInitialFragment(header)
 
     return () => {
+      cancelInitialAlignment?.()
       observer.disconnect()
       root.style.removeProperty('--portfolio-header-height')
     }
