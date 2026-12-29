@@ -8,15 +8,20 @@ import ProjectVideo from './project-video'
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:focus-visible:outline-amber-300'
 
-function BackToProjects() {
+function CaseStudyNavigation(): JSX.Element {
+  const linkClass = `inline-flex items-center gap-2 rounded text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition ${focusRing}`
+
   return (
-    <Link
-      href="/#projects"
-      className={`inline-flex items-center gap-2 rounded text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-950 dark:hover:text-white transition ${focusRing}`}
-    >
-      <FaArrowLeft size={12} aria-hidden="true" />
-      Back to projects
-    </Link>
+    <div className="flex flex-wrap gap-x-5 gap-y-2">
+      <Link href="/case-studies" className={linkClass}>
+        <FaArrowLeft size={12} aria-hidden="true" />
+        All case studies
+      </Link>
+      <Link href="/#projects" className={linkClass}>
+        <FaArrowLeft size={12} aria-hidden="true" />
+        Back to projects
+      </Link>
+    </div>
   )
 }
 
@@ -106,7 +111,7 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
 
   return (
     <article className="mb-20 w-full max-w-[45rem] leading-relaxed text-gray-700 dark:text-gray-300">
-      <BackToProjects />
+      <CaseStudyNavigation />
 
       <header className="mt-8">
         <p className="text-sm font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">Case study · {projectName}</p>
@@ -186,7 +191,7 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
       </section>
 
       <div className="mt-12">
-        <BackToProjects />
+        <CaseStudyNavigation />
       </div>
     </article>
   )
