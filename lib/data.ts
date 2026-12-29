@@ -813,7 +813,7 @@ const rivalsPulseCaseStudy: CaseStudy = {
           title: "RivalsPulse Board concept",
           src: "/videos/rivals-pulse-board-hero-demo.mp4",
           poster: "/images/rivals-pulse-board-demo-live.jpg",
-          caption: "Silent, 30-second concept animation. The 12-player scoreboard updates to 2–1 with Nova highlighted. My Stats opens to show Nova’s 15/4/7 K/D/A and nine final hits. The board switches to a 3–1 Victory result, then the camera pulls back to show the display under a monitor.",
+          caption: "Silent, 30-second concept animation. The display starts up, connects, and waits for a match. With the sample score at 2–1, the 12-player scoreboard updates Nova’s stats. My Stats shows Nova’s 15/4/7 K/D/A and nine final hits. The board switches to a 3–1 Victory result, then the camera pulls back to show the display under a monitor.",
         },
         {
           kind: "image",
