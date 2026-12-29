@@ -18,6 +18,10 @@ import marvelRivalsAppImg from "@/public/images/marvel-rivals-site.png";
 import corpcommentImg from "@/public/images/navy-project-main.jpg";
 import reactMovieDatabaseAppImg from "@/public/images/react-movie-database.png";
 import rivalsPulseBoardConcept from "@/public/images/rivals-pulse-board-concept.webp";
+import rivalsPulseBoardDemoDesk from "@/public/images/rivals-pulse-board-demo-desk.jpg";
+import rivalsPulseBoardDemoLive from "@/public/images/rivals-pulse-board-demo-live.jpg";
+import rivalsPulseBoardDemoStats from "@/public/images/rivals-pulse-board-demo-stats.jpg";
+import rivalsPulseBoardDemoVictory from "@/public/images/rivals-pulse-board-demo-victory.jpg";
 import rivalsPulseBoardEnclosure from "@/public/images/rivals-pulse-board-enclosure.webp";
 import rivalsPulseVoiceDemoPoster from "@/public/images/rivals-pulse-voice-demo-poster.jpg";
 import rivalsPulseThumb from "@/public/images/rivals-pulse-thumb.jpg";
@@ -756,6 +760,21 @@ const observatoryCaseStudy: CaseStudy = {
     "pr-starmap started 22 Sep 2026. Observatory's first PR merged 25 Sep, feature parity arrived 29 Sep, and pr-starmap was archived 29 Sep.",
 };
 
+const rivalsPulseBoardDemo = {
+  kind: "video",
+  title: "RivalsPulse Board concept",
+  src: "/videos/rivals-pulse-board-hero-demo.mp4",
+  poster: "/images/rivals-pulse-board-demo-live.jpg",
+  caption: "Silent, 30-second concept animation. The display starts up, connects, and waits for a match. With the sample score at 2–1, the 12-player scoreboard updates Nova’s stats. My Stats shows Nova’s 15/4/7 K/D/A and nine final hits. The board switches to a 3–1 Victory result, then the camera pulls back to show the display under a monitor.",
+} as const;
+
+const rivalsPulseBoardSocialImage = {
+  url: "/images/rivals-pulse-board-demo-social.jpg",
+  width: 1200,
+  height: 630,
+  alt: "RivalsPulse Board concept on a desk beneath a monitor, displaying sample match results",
+} as const;
+
 // Figures come from git and gh for anthonyturner/rivals_pulse (desktop app) and
 // anthonyturner/rivals-pulse-web (web app), as of 30 Sep 2026. The desktop repo is
 // private: cite counts, dates and features only, never its code, and never link it.
@@ -770,12 +789,7 @@ const rivalsPulseCaseStudy: CaseStudy = {
     { label: "Web app: rivalspulse.com", href: "https://rivalspulse.com", kind: "website" },
     { label: "Web app source on GitHub", href: "https://github.com/anthonyturner/rivals-pulse-web", kind: "github" },
   ],
-  socialImage: {
-    url: "/images/rivals-pulse-voice-demo-poster.jpg",
-    width: 1280,
-    height: 720,
-    alt: "Marvel Rivals hero select, where the recorded voice-assistant session begins",
-  },
+  socialImage: rivalsPulseBoardSocialImage,
   summary:
     "Rivals Pulse is a companion for the game Marvel Rivals, in two parts. The desktop app runs inside the game through Overwolf: it reads live match events and draws a heads-up display of rosters, stats and match state, and a voice assistant answers questions out loud mid-match without the player leaving the game. The web app at rivalspulse.com is a coaching site with hero guides, counters, a team builder and meta reports, and it doubles as the data service the desktop app reads from. I built both on my own, directing AI coding agents through tracked issues, pull requests and reviews: 261 merged pull requests and about 1,910 automated tests on the desktop app, and 85 production releases of the web app.",
   builtWith: [
@@ -796,13 +810,49 @@ const rivalsPulseCaseStudy: CaseStudy = {
     { value: "16", label: "Overwolf windows: a dashboard and 15 overlays" },
     { value: "85", label: "production releases of the web app" },
   ],
-  video: {
-    src: "/videos/rivals-pulse-voice-demo.mp4",
-    poster: "/images/rivals-pulse-voice-demo-poster.jpg",
-    caption:
-      "Unedited match capture of the voice assistant in use. Turn sound on: the assistant is heard rather than shown, so the spoken questions and its replies are the demo.",
-  },
   sections: [
+    {
+      heading: "RivalsPulse Board concept",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "I’m exploring a dedicated desk display for the Rivals Pulse scoreboard. This concept animation uses sample match data to show how the board could present an in-match update, personal stats, and the final result.",
+        },
+        rivalsPulseBoardDemo,
+        {
+          kind: "image",
+          image: {
+            src: rivalsPulseBoardDemoLive,
+            alt: "Board concept showing two six-player rosters with hero portraits and Nova highlighted",
+            caption: "In-match update. The sample scoreboard shows a 2–1 lead and keeps the player’s row easy to find.",
+          },
+        },
+        {
+          kind: "image",
+          image: {
+            src: rivalsPulseBoardDemoStats,
+            alt: "My Stats screen with Nova’s hero portrait, K/D/A, and final hits in large tiles",
+            caption: "My Stats. The personal view gives the player’s key numbers more room.",
+          },
+        },
+        {
+          kind: "image",
+          image: {
+            src: rivalsPulseBoardDemoVictory,
+            alt: "Match Results screen labeled Victory with a 3–1 score and final stats for both teams",
+            caption: "Victory. The sample results return to a two-team comparison after the match.",
+          },
+        },
+        {
+          kind: "image",
+          image: {
+            src: rivalsPulseBoardDemoDesk,
+            alt: "Rendered scoreboard beneath a desktop monitor, behind a keyboard",
+            caption: "Desk concept. The final shot shows the intended placement of the display.",
+          },
+        },
+      ],
+    },
     {
       heading: "The product",
       blocks: [
@@ -891,6 +941,13 @@ const rivalsPulseCaseStudy: CaseStudy = {
               text: "The overlay treats other players' data conservatively, following the publisher's rules for overlays as the project understands them. That approach is written down once as a decision record and enforced in what the assistant will answer.",
             },
           ],
+        },
+        {
+          kind: "video",
+          title: "Rivals Pulse voice assistant",
+          src: "/videos/rivals-pulse-voice-demo.mp4",
+          poster: "/images/rivals-pulse-voice-demo-poster.jpg",
+          caption: "Unedited match capture of the voice assistant in use. Turn sound on: the assistant is heard rather than shown, so the spoken questions and its replies are the demo.",
         },
       ],
     },
@@ -1020,12 +1077,7 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
     { label: "RivalsPulse software", href: "https://rivalspulse.com/", kind: "website" },
     { label: "Waveshare display documentation", href: "https://docs.waveshare.net/12.3-DSI-TOUCH-A/", kind: "website" },
   ],
-  socialImage: {
-    url: rivalsPulseBoardConcept.src,
-    width: rivalsPulseBoardConcept.width,
-    height: rivalsPulseBoardConcept.height,
-    alt: "Concept render of a wide RivalsPulse scoreboard beneath a gaming monitor",
-  },
+  socialImage: rivalsPulseBoardSocialImage,
   builtWith: ["Raspberry Pi 5", "DSI touchscreen", "Raspberry Pi OS", "Qt Quick / QML", "CAD", "PETG"],
   technologiesLabel: "Selected and planned technologies",
   stats: [
@@ -1035,11 +1087,15 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
     { value: "4 GB", label: "Pi 5 prototype baseline" },
   ],
   cover: {
-    src: rivalsPulseBoardConcept,
-    alt: "A slim RivalsPulse concept display on a desk showing six player rows per team beneath a gaming monitor",
-    caption: "Desk concept render with sample match data.",
+    src: rivalsPulseBoardDemoDesk,
+    alt: "Rendered RivalsPulse Board beneath a monitor, showing a 3–1 Victory and both teams’ results",
+    caption: "Desk concept from the Board demo, showing sample match results.",
   },
   sections: [
+    {
+      heading: "RivalsPulse Board concept demo",
+      blocks: [rivalsPulseBoardDemo],
+    },
     {
       heading: "Choosing the electronics",
       blocks: [

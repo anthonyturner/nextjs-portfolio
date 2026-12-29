@@ -12,8 +12,10 @@ import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
 
+const portfolioUrl = 'https://anthonybturner-ten.vercel.app'
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://anthonybturner-next.vercel.app'),
+  metadataBase: new URL(portfolioUrl),
   title: 'Anthony Turner | Full-Stack Developer Portfolio',
   description:
     'Anthony is a full-stack developer with 10+ years of experience in React, Next.js, Angular, .NET, and cloud technologies. View my projects and experience.',
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://anthonybturner-next.vercel.app',
+    url: portfolioUrl,
     title: 'Anthony Turner | Full-Stack Developer Portfolio',
     description:
       'Full-stack developer with 10+ years of experience. Specializing in React, Next.js, Angular, .NET, and cloud technologies.',

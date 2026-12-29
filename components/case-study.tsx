@@ -53,6 +53,9 @@ function Block({ block }: { block: CaseStudyBlock }) {
   if (block.kind === 'image') {
     return <CaseStudyFigure image={block.image} />
   }
+  if (block.kind === 'video') {
+    return <ProjectVideo src={block.src} poster={block.poster} caption={block.caption} title={block.title} />
+  }
   if (block.kind === 'flow') {
     return (
       <ol role="list" aria-label={block.label} className="grid grid-cols-1 gap-3 sm:grid-cols-3">
