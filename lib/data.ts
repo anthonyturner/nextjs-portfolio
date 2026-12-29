@@ -20,9 +20,9 @@ import reactMovieDatabaseAppImg from "@/public/images/react-movie-database.png";
 import rivalsPulseBoardConcept from "@/public/images/rivals-pulse-board-concept.webp";
 import rivalsPulseBoardDemoDesk from "@/public/images/rivals-pulse-board-demo-desk.jpg";
 import rivalsPulseBoardDemoLive from "@/public/images/rivals-pulse-board-demo-live.jpg";
-import rivalsPulseBoardDemoStats from "@/public/images/rivals-pulse-board-demo-stats.jpg";
 import rivalsPulseBoardDemoVictory from "@/public/images/rivals-pulse-board-demo-victory.jpg";
 import rivalsPulseBoardEnclosure from "@/public/images/rivals-pulse-board-enclosure.webp";
+import rivalsPulseBoardPulseGridStats from "@/public/images/rivals-pulse-board-pulse-grid-stats.jpg";
 import rivalsPulseVoiceDemoPoster from "@/public/images/rivals-pulse-voice-demo-poster.jpg";
 import rivalsPulseThumb from "@/public/images/rivals-pulse-thumb.jpg";
 import rivalsPulseImg from "@/public/images/rivals-pulse.png";
@@ -762,10 +762,19 @@ const observatoryCaseStudy: CaseStudy = {
 
 const rivalsPulseBoardDemo = {
   kind: "video",
-  title: "RivalsPulse Board concept",
-  src: "/videos/rivals-pulse-board-hero-demo.mp4",
+  title: "RivalsPulse Board Pulse Grid prototype",
+  src: "/videos/rivals-pulse-board-pulse-grid-demo.mp4",
   poster: "/images/rivals-pulse-board-demo-live.jpg",
-  caption: "Silent, 30-second concept animation. The display starts up, connects, and waits for a match. With the sample score at 2–1, the 12-player scoreboard updates Nova’s stats. My Stats shows Nova’s 15/4/7 K/D/A and nine final hits. The board switches to a 3–1 Victory result, then the camera pulls back to show the display under a monitor.",
+  caption: "Silent, 30-second prototype demo with sample match data. The display starts up, connects, and waits for a match. At 2–1, the 12-player scoreboard updates Nova’s stats. In Pulse Grid’s My Stats view, a cyan pulse animates behind Nova’s hero portrait. The main grid groups 15 knockouts, 4 deaths, 7 assists, and 2,180 damage blocked. Below it are 9 final hits, 11,460 damage dealt, and 54% accuracy. The board shows a 3–1 victory, then the camera pulls back to show the display beneath a monitor.",
+} as const;
+
+const rivalsPulseBoardMyStats = {
+  kind: "image",
+  image: {
+    src: rivalsPulseBoardPulseGridStats,
+    alt: "Pulse Grid My Stats on the Board display, with Nova’s hero portrait beside the grouped match stats",
+    caption: "Pulse Grid’s My Stats view groups knockouts, deaths, assists, and damage blocked. A second row shows final hits, damage dealt, and accuracy. The prototype uses sample match data.",
+  },
 } as const;
 
 const rivalsPulseBoardSocialImage = {
@@ -827,14 +836,7 @@ const rivalsPulseCaseStudy: CaseStudy = {
             caption: "In-match update. The sample scoreboard shows a 2–1 lead and keeps the player’s row easy to find.",
           },
         },
-        {
-          kind: "image",
-          image: {
-            src: rivalsPulseBoardDemoStats,
-            alt: "My Stats screen with Nova’s hero portrait, K/D/A, and final hits in large tiles",
-            caption: "My Stats. The personal view gives the player’s key numbers more room.",
-          },
-        },
+        rivalsPulseBoardMyStats,
         {
           kind: "image",
           image: {
@@ -1094,7 +1096,7 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
   sections: [
     {
       heading: "RivalsPulse Board concept demo",
-      blocks: [rivalsPulseBoardDemo],
+      blocks: [rivalsPulseBoardDemo, rivalsPulseBoardMyStats],
     },
     {
       heading: "Choosing the electronics",
@@ -1119,7 +1121,7 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
         },
         {
           kind: "paragraph",
-          text: "The planned app starts full-screen on 64-bit Raspberry Pi OS. It opens with an animated pulse, then shows the connection status and a waiting or demo view. During a match it can switch between the 12-player scoreboard and My Stats, then show final results. On reconnect, the plan is to send the full scoreboard first so the display can recover even if it missed an update. The USB link and app behavior still need bench verification.",
+          text: "I implemented and tested the Pulse Grid My Stats view in Qt Quick with sample match data. The planned app starts full-screen on 64-bit Raspberry Pi OS, shows connection status, then waits for a match or runs the demo. During a match, the display can switch between the 12-player scoreboard and My Stats before showing final results. On reconnect, the plan is to send the full scoreboard first so the display can recover a missed update. The live hardware and USB data link still need bench verification.",
         },
       ],
     },
