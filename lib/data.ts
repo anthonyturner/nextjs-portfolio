@@ -1075,7 +1075,7 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
     "I’m designing a dedicated desk display for the RivalsPulse match scoreboard so players can glance at both teams while keeping the game on their main monitor. I selected the display and computer, worked through power and data connections, and prepared enclosure and interface-animation briefs. The design now needs a bench prototype to check that the electronics, software, and printed parts work together.",
   links: [
     { label: "RivalsPulse software", href: "https://rivalspulse.com/", kind: "website" },
-    { label: "Waveshare display documentation", href: "https://docs.waveshare.net/12.3-DSI-TOUCH-A/", kind: "website" },
+    { label: "Waveshare 12.3-inch touchscreen listing", href: "https://www.ebay.com/itm/267300254614", kind: "website" },
   ],
   socialImage: rivalsPulseBoardSocialImage,
   builtWith: ["Raspberry Pi 5", "DSI touchscreen", "Raspberry Pi OS", "Qt Quick / QML", "CAD", "PETG"],
