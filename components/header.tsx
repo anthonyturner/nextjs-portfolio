@@ -7,65 +7,62 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { JSX } from 'react'
 
+const navLink =
+  'relative block whitespace-nowrap rounded-full px-2 py-1.5 leading-4 hover:text-gray-950 transition dark:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-600 dark:focus-visible:outline-amber-300 lg:px-3 lg:py-2'
+
 export default function Header(): JSX.Element {
   const { activeSection, setActiveSection, setTimeOfLastClick } = useActiveSectionContext()
-  // The links are home-page sections, so other pages point back to them and mark none active.
-  const isHome = usePathname() === '/'
+  const pathname = usePathname()
+  const isHome = pathname === '/'
+  const isCaseStudiesIndex = pathname === '/case-studies'
+  const isCaseStudies = isCaseStudiesIndex || pathname.startsWith('/case-studies/')
 
   return (
-    <header className="z-[999] relative">
-      <motion.div
-        className="fixed top-0 left-1/2 h-[6rem] w-full 
-                    rounded-none border border-white border-opacity-40 bg-white bg-opacity-80 
-                    shadow-lg shadow-black/[0.03] backdrop-blur-[0.5rem] lg:top-6 lg:h-[3.25rem] lg:w-[54rem] lg:rounded-full
-                    dark:border-gray-700 dark:bg-gray-900
-                   "
-        initial={{ y: -100, x: '-50%', opacity: 0 }}
-        animate={{ y: 0, x: '-50%', opacity: 1 }}
-      ></motion.div>
-      <nav className="flex fixed -top-[0.15rem] left-1/2 h-12 -translate-x-1/2 py-2 lg:top-[1.7rem] lg:h-[intiial] lg:py-0">
-        <ul
-          className="flex w-[22rem] flex-wrap items-center justify-center gap-y-1 text-[0.9rem] font-medium text-gray-500 
-            lg:w-[initial] lg:flex-nowrap lg:gap-2"
-        >
-          {links.map((link) => (
-            <motion.li
-              className="h-3/4 flex 
-              items-center 
-              justify-center relative"
-              key={link.hash}
-              initial={{ y: -100, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }} //Animate nav items to move down into view with the header
-            >
-              <Link
-                className={`flex w-full items-center px-3 py-3 hover:text-gray-950 transition
-                dark:hover:text-white dark:focus-visible:outline-amber-300
-                ${isHome && link.name === activeSection ? 'dark:text-white' : 'dark:text-gray-300'}`}
-                href={isHome ? link.hash : `/${link.hash}`}
-                onClick={() => {
-                  setActiveSection(link.name)
-                  if (typeof setTimeOfLastClick === 'function') {
+    <header className="relative z-[999]">
+      <motion.nav
+        aria-label="Portfolio"
+        className="fixed top-0 left-1/2 flex min-h-24 w-full -translate-x-1/2 items-center justify-center
+          border border-white/40 bg-white/95 px-1 py-1 shadow-lg shadow-black/[0.03] backdrop-blur-[0.5rem]
+          dark:border-gray-700 dark:bg-gray-900 lg:top-6 lg:min-h-[3.25rem] lg:w-[54rem] lg:rounded-full"
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+      >
+        <ul className="flex max-w-[23rem] flex-wrap items-center justify-center text-[0.9rem] font-medium text-gray-600 dark:text-gray-300 lg:max-w-none lg:flex-nowrap lg:gap-1">
+          {links.map((link) => {
+            const isActive = isHome && link.name === activeSection
+            return (
+              <li key={link.hash}>
+                <Link
+                  className={`${navLink} isolate ${isActive ? 'text-gray-950 dark:text-white' : ''}`}
+                  href={isHome ? link.hash : `/${link.hash}`}
+                  onClick={() => {
+                    setActiveSection(link.name)
                     setTimeOfLastClick(Date.now())
-                  }
-                }}
-              >
-                {link.name}
-                {isHome && link.name === activeSection && (
-                  <motion.span
-                    className="bg-gray-100 rounded-full absolute inset-0 -z-10 dark:bg-gray-700"
-                    layoutId="activeSection"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 380,
-                      damping: 30,
-                    }}
-                  ></motion.span>
-                )}
-              </Link>
-            </motion.li>
-          ))}
+                  }}
+                >
+                  {link.name}
+                  {isActive && (
+                    <motion.span
+                      className="absolute inset-0 -z-10 rounded-full bg-gray-100 dark:bg-gray-700"
+                      layoutId="activeSection"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </Link>
+              </li>
+            )
+          })}
+          <li>
+            <Link
+              className={`${navLink} ${isCaseStudies ? 'bg-gray-100 text-gray-950 dark:bg-gray-700 dark:text-white' : ''}`}
+              href="/case-studies"
+              aria-current={isCaseStudiesIndex ? 'page' : undefined}
+            >
+              Case Studies
+            </Link>
+          </li>
         </ul>
-      </nav>
+      </motion.nav>
     </header>
   )
 }
