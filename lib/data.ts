@@ -17,7 +17,6 @@ import marvelRivalsAppThumb from "@/public/images/marvel-rivals-site-thumb.png";
 import marvelRivalsAppImg from "@/public/images/marvel-rivals-site.png";
 import corpcommentImg from "@/public/images/navy-project-main.jpg";
 import reactMovieDatabaseAppImg from "@/public/images/react-movie-database.png";
-import rivalsPulseBoardConcept from "@/public/images/rivals-pulse-board-concept.webp";
 import rivalsPulseBoardDemoDesk from "@/public/images/rivals-pulse-board-demo-desk.jpg";
 import rivalsPulseBoardDemoLive from "@/public/images/rivals-pulse-board-demo-live.jpg";
 import rivalsPulseBoardDemoVictory from "@/public/images/rivals-pulse-board-demo-victory.jpg";
@@ -174,8 +173,8 @@ export const projectsData = [
     description:
       "An in-progress hardware project for a 12-player desk scoreboard, combining a Raspberry Pi 5, a widescreen touchscreen, and an enclosure designed for 3D printing.",
     tags: ["Computer Engineering", "Raspberry Pi 5", "Qt Quick / QML", "CAD", "3D Printing"],
-    imageUrl: rivalsPulseBoardConcept,
-    thumbnailUrl: rivalsPulseBoardConcept,
+    imageUrl: rivalsPulseBoardPulseGridStats,
+    thumbnailUrl: rivalsPulseBoardPulseGridStats,
     caseStudyUrl: "/case-studies/rivalspulse-board",
   },
   {
