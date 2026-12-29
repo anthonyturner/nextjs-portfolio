@@ -1,5 +1,7 @@
-import type { CaseStudy, CaseStudyBlock } from '@/lib/types'
+import type { CaseStudy, CaseStudyBlock, CaseStudyImage } from '@/lib/types'
+import Image from 'next/image'
 import Link from 'next/link'
+import type { JSX } from 'react'
 import { FaArrowLeft, FaExternalLinkAlt, FaGithub } from 'react-icons/fa'
 import ProjectVideo from './project-video'
 
@@ -18,6 +20,20 @@ function BackToProjects() {
   )
 }
 
+function CaseStudyFigure({ image }: { image: CaseStudyImage }) {
+  return (
+    <figure>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        sizes="(min-width: 752px) 45rem, calc(100vw - 2rem)"
+        className="h-auto w-full rounded-lg border border-black/10 dark:border-gray-700"
+      />
+      <figcaption className="mt-2 text-sm text-gray-600 dark:text-gray-300">{image.caption}</figcaption>
+    </figure>
+  )
+}
+
 function Block({ block }: { block: CaseStudyBlock }) {
   if (block.kind === 'paragraph') {
     return <p>{block.text}</p>
@@ -32,6 +48,27 @@ function Block({ block }: { block: CaseStudyBlock }) {
           </li>
         ))}
       </List>
+    )
+  }
+  if (block.kind === 'image') {
+    return <CaseStudyFigure image={block.image} />
+  }
+  if (block.kind === 'flow') {
+    return (
+      <ol role="list" aria-label={block.label} className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {block.steps.map((step, index) => (
+          <li
+            key={step.heading}
+            className="rounded-lg border border-black/10 bg-gray-100 p-4 text-sm dark:border-gray-700 dark:bg-gray-900"
+          >
+            <span className="mr-2 font-semibold text-amber-700 dark:text-amber-300" aria-hidden="true">
+              {index + 1}.
+            </span>
+            <strong className="font-semibold text-gray-900 dark:text-gray-100">{step.heading}</strong>
+            <p className="mt-2">{step.text}</p>
+          </li>
+        ))}
+      </ol>
     )
   }
   return (
@@ -61,8 +98,8 @@ function Block({ block }: { block: CaseStudyBlock }) {
   )
 }
 
-export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }) {
-  const { title, byline, summary, projectName, links, builtWith, stats, video, sections, timeline } = caseStudy
+export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }): JSX.Element {
+  const { title, byline, summary, projectName, links, builtWith, technologiesLabel, stats, cover, video, sections, timeline } = caseStudy
 
   return (
     <article className="mb-20 w-full max-w-[45rem] leading-relaxed text-gray-700 dark:text-gray-300">
@@ -92,7 +129,7 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
             </a>
           ))}
         </div>
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Built with">
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label={technologiesLabel ?? 'Built with'}>
           {builtWith.map((item) => (
             <li
               key={item}
@@ -103,6 +140,12 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
           ))}
         </ul>
       </header>
+
+      {cover && (
+        <div className="mt-8">
+          <CaseStudyFigure image={cover} />
+        </div>
+      )}
 
       <section className="mt-12">
         <h2 className="mb-4 text-2xl font-semibold text-gray-950 dark:text-gray-100">
@@ -120,7 +163,7 @@ export default function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }
             </div>
           ))}
         </dl>
-        <ProjectVideo src={video.src} poster={video.poster} caption={video.caption} title={projectName} />
+        {video && <ProjectVideo src={video.src} poster={video.poster} caption={video.caption} title={projectName} />}
       </section>
 
       {sections.map(({ heading, blocks }) => (

@@ -54,9 +54,16 @@ export type Project = {
   readonly caseStudyUrl?: string;
 };
 export type CaseStudyListItem = { readonly lead?: string; readonly text: string };
+export type CaseStudyImage = {
+  readonly src: StaticImageData;
+  readonly alt: string;
+  readonly caption: string;
+};
 export type CaseStudyBlock =
   | { readonly kind: "paragraph"; readonly text: string }
   | { readonly kind: "list"; readonly ordered?: boolean; readonly items: readonly CaseStudyListItem[] }
+  | { readonly kind: "flow"; readonly label: string; readonly steps: readonly { readonly heading: string; readonly text: string }[] }
+  | { readonly kind: "image"; readonly image: CaseStudyImage }
   | { readonly kind: "table"; readonly columns: readonly [string, string]; readonly rows: readonly (readonly [string, string])[] };
 export type CaseStudyLink = {
   readonly label: string;
@@ -73,8 +80,10 @@ export type CaseStudy = {
   readonly links: readonly CaseStudyLink[];
   readonly socialImage: { readonly url: string; readonly width: number; readonly height: number; readonly alt: string };
   readonly builtWith: readonly string[];
+  readonly technologiesLabel?: string;
   readonly stats: readonly { readonly value: string; readonly label: string }[];
-  readonly video: { readonly src: string; readonly poster: string; readonly caption: string };
+  readonly cover?: CaseStudyImage;
+  readonly video?: { readonly src: string; readonly poster: string; readonly caption: string };
   readonly sections: readonly { readonly heading: string; readonly blocks: readonly CaseStudyBlock[] }[];
   readonly timeline: string;
 };
