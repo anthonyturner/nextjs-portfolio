@@ -7,6 +7,7 @@ interface ImageLightboxProps {
   isOpen: boolean
   imageUrl: string
   title: string
+  imageAlt?: string
   onClose: () => void
 }
 
@@ -14,6 +15,7 @@ export default function ImageLightbox({
   isOpen,
   imageUrl,
   title,
+  imageAlt,
   onClose,
 }: ImageLightboxProps): JSX.Element {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -48,7 +50,7 @@ export default function ImageLightbox({
           <div className="relative h-[75dvh] min-h-20 w-full shrink">
             <Image
               src={imageUrl}
-              alt={title}
+              alt={imageAlt ?? title}
               quality={95}
               priority
               fill

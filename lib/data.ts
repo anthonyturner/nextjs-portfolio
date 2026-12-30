@@ -27,6 +27,10 @@ import rivalsPulseBoardPiControlCentre from "@/public/images/rivals-pulse-board-
 import rivalsPulseBoardPiDesktop from "@/public/images/rivals-pulse-board-pi-desktop.jpg";
 import rivalsPulseBoardPulseGridStats from "@/public/images/rivals-pulse-board-pulse-grid-stats.jpg";
 import rivalsPulseBoardQuickSettings from "@/public/images/rivals-pulse-board-quick-settings.jpg";
+import rivalsPulseBoardSlimWhite from "@/public/images/rivals-pulse-board-slim-white.webp";
+import rivalsPulseBoardSlimWhiteFront from "@/public/images/rivals-pulse-board-slim-white-front.webp";
+import rivalsPulseBoardSlimWhitePorts from "@/public/images/rivals-pulse-board-slim-white-ports.webp";
+import rivalsPulseBoardSlimWhiteRear from "@/public/images/rivals-pulse-board-slim-white-rear.webp";
 import rivalsPulseBoardTabletHome from "@/public/images/rivals-pulse-board-tablet-home.jpg";
 import rivalsPulseVoiceDemoPoster from "@/public/images/rivals-pulse-voice-demo-poster.jpg";
 import rivalsPulseThumb from "@/public/images/rivals-pulse-thumb.jpg";
@@ -177,10 +181,11 @@ export const projectsData = [
   {
     title: "RivalsPulse Board",
     description:
-      "An in-progress hardware project for a 12-player desk scoreboard, combining a Raspberry Pi 5, a widescreen touchscreen, and an enclosure designed for 3D printing.",
+      "An in-progress 12-player desk scoreboard with a Raspberry Pi 5, a widescreen touchscreen, and a slim matte-white enclosure concept designed for 3D printing.",
     tags: ["Computer Engineering", "Raspberry Pi 5", "Qt Quick / QML", "CAD", "3D Printing"],
-    imageUrl: rivalsPulseBoardPulseGridStats,
-    thumbnailUrl: rivalsPulseBoardPulseGridStats,
+    imageUrl: rivalsPulseBoardSlimWhiteFront,
+    thumbnailUrl: rivalsPulseBoardSlimWhiteFront,
+    imageAlt: "Front of the slim white enclosure concept with a cyan status light and the Focus and Notes screen",
     caseStudyUrl: "/case-studies/rivalspulse-board",
   },
   {
@@ -1084,7 +1089,12 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
     { label: "RivalsPulse software", href: "https://rivalspulse.com/", kind: "website" },
     { label: "Waveshare 12.3-inch touchscreen listing", href: "https://www.ebay.com/itm/267300254614", kind: "website" },
   ],
-  socialImage: rivalsPulseBoardSocialImage,
+  socialImage: {
+    url: "/images/rivals-pulse-board-slim-white-social.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Front, rear, and port views of the slim white RivalsPulse Board enclosure concept",
+  },
   builtWith: ["Raspberry Pi 5", "DSI touchscreen", "Raspberry Pi OS", "Qt Quick / QML", "CAD", "PETG"],
   technologiesLabel: "Selected and planned technologies",
   stats: [
@@ -1094,21 +1104,27 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
     { value: "4 GB", label: "Pi 5 prototype baseline" },
   ],
   cover: {
-    src: rivalsPulseBoardDemoDesk,
-    alt: "Rendered RivalsPulse Board beneath a monitor, showing a 3–1 Victory and both teams’ results",
-    caption: "Desk concept from the Board demo, showing sample match results.",
+    src: rivalsPulseBoardSlimWhite,
+    alt: "Slim white Board concept with a small cyan light above the display, a fold-flat stand, and engraved marks beside the ports",
+    caption: "Slim matte-white enclosure concept. Status light behavior, port placement, and physical fit still need bench verification.",
   },
   sections: [
     {
       heading: "RivalsPulse Board concept demo",
-      blocks: [rivalsPulseBoardDemo, rivalsPulseBoardMyStats],
+      blocks: [
+        {
+          ...rivalsPulseBoardDemo,
+          caption: `${rivalsPulseBoardDemo.caption} The footage shows an earlier enclosure concept.`,
+        },
+        rivalsPulseBoardMyStats,
+      ],
     },
     {
       heading: "Using the Pi beyond matches",
       blocks: [
         {
           kind: "paragraph",
-          text: "I tested the Pulse Grid Qt Quick prototype with sample match data. These concept renders explore what else the same touchscreen could do. Switching between the Board and Raspberry Pi OS still needs implementation and on-device testing.",
+          text: "I tested the Pulse Grid Qt Quick prototype with sample match data. These walkthroughs use an earlier enclosure concept to explore what else the touchscreen could do. Switching between the Board and Raspberry Pi OS still needs implementation and on-device testing.",
         },
         {
           kind: "video",
@@ -1204,11 +1220,27 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
       heading: "Making the parts",
       blocks: [
         {
+          kind: "gallery",
+          label: "View the rear and port details",
+          images: [
+            {
+              src: rivalsPulseBoardSlimWhiteRear,
+              alt: "Rear angle of the slim white enclosure with an open stand and a small pulse mark below the vents",
+              caption: "The rear concept shows the fold-flat stand and the pulse mark beneath the vents.",
+            },
+            {
+              src: rivalsPulseBoardSlimWhitePorts,
+              alt: "Close-up of three ports with engraved controller, PC, and power marks",
+              caption: "Proposed port placement with engraved controller, PC, and power marks.",
+            },
+          ],
+        },
+        {
           kind: "image",
           image: {
             src: rivalsPulseBoardEnclosure,
             alt: "Rear enclosure plan showing a Pi on factory fixings, cover rails, display connectors, a vent and microSD hatch",
-            caption: "Rear assembly concept. The Pi mounts to the display. Printed rails support the removable, vented cover.",
+            caption: "Earlier rear assembly drawing. The Pi mounts to the display. Printed rails support the removable, vented cover.",
           },
         },
         {
