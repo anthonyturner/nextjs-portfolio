@@ -17,21 +17,10 @@ import marvelRivalsAppThumb from "@/public/images/marvel-rivals-site-thumb.png";
 import marvelRivalsAppImg from "@/public/images/marvel-rivals-site.png";
 import corpcommentImg from "@/public/images/navy-project-main.jpg";
 import reactMovieDatabaseAppImg from "@/public/images/react-movie-database.png";
-import rivalsPulseBoardChromium from "@/public/images/rivals-pulse-board-chromium.jpg";
-import rivalsPulseBoardDemoDesk from "@/public/images/rivals-pulse-board-demo-desk.jpg";
-import rivalsPulseBoardDemoLive from "@/public/images/rivals-pulse-board-demo-live.jpg";
-import rivalsPulseBoardDemoVictory from "@/public/images/rivals-pulse-board-demo-victory.jpg";
-import rivalsPulseBoardEnclosure from "@/public/images/rivals-pulse-board-enclosure.webp";
-import rivalsPulseBoardFocusNotes from "@/public/images/rivals-pulse-board-focus-notes.jpg";
-import rivalsPulseBoardPiControlCentre from "@/public/images/rivals-pulse-board-pi-control-centre.jpg";
-import rivalsPulseBoardPiDesktop from "@/public/images/rivals-pulse-board-pi-desktop.jpg";
-import rivalsPulseBoardPulseGridStats from "@/public/images/rivals-pulse-board-pulse-grid-stats.jpg";
-import rivalsPulseBoardQuickSettings from "@/public/images/rivals-pulse-board-quick-settings.jpg";
 import rivalsPulseBoardSlimWhite from "@/public/images/rivals-pulse-board-slim-white.webp";
 import rivalsPulseBoardSlimWhiteFront from "@/public/images/rivals-pulse-board-slim-white-front.webp";
 import rivalsPulseBoardSlimWhitePorts from "@/public/images/rivals-pulse-board-slim-white-ports.webp";
 import rivalsPulseBoardSlimWhiteRear from "@/public/images/rivals-pulse-board-slim-white-rear.webp";
-import rivalsPulseBoardTabletHome from "@/public/images/rivals-pulse-board-tablet-home.jpg";
 import rivalsPulseVoiceDemoPoster from "@/public/images/rivals-pulse-voice-demo-poster.jpg";
 import rivalsPulseThumb from "@/public/images/rivals-pulse-thumb.jpg";
 import rivalsPulseImg from "@/public/images/rivals-pulse.png";
@@ -778,20 +767,11 @@ const rivalsPulseBoardDemo = {
   caption: "Slim white enclosure concept · Sample match data. This silent, 30-second demo pairs rear and port concept views with Qt Quick prototype footage. The interface shows a cyan startup animation, waits for a match, updates the 12-player scoreboard, then shows Pulse Grid My Stats, Live Feed, and a 3–1 result. Enclosure fit, USB operation, and the physical status light still need bench verification.",
 } as const;
 
-const rivalsPulseBoardMyStats = {
-  kind: "image",
-  image: {
-    src: rivalsPulseBoardPulseGridStats,
-    alt: "Pulse Grid My Stats on the Board display, with Nova’s hero portrait beside the grouped match stats",
-    caption: "Still from the earlier enclosure concept. Pulse Grid’s My Stats view groups knockouts, deaths, assists, and damage blocked. A second row shows final hits, damage dealt, and accuracy. The prototype uses sample match data.",
-  },
-} as const;
-
 const rivalsPulseBoardSocialImage = {
-  url: "/images/rivals-pulse-board-demo-social.jpg",
+  url: "/images/rivals-pulse-board-slim-white-social.jpg",
   width: 1200,
   height: 630,
-  alt: "RivalsPulse Board concept on a desk beneath a monitor, displaying sample match results",
+  alt: "Front, rear, and port views of the slim white RivalsPulse Board enclosure concept",
 } as const;
 
 // Figures come from git and gh for anthonyturner/rivals_pulse (desktop app) and
@@ -838,35 +818,6 @@ const rivalsPulseCaseStudy: CaseStudy = {
           text: "I’m exploring a dedicated desk display for the Rivals Pulse scoreboard. The demo shows the slim white enclosure concept alongside Qt Quick footage using sample match data.",
         },
         rivalsPulseBoardDemo,
-        {
-          kind: "paragraph",
-          text: "The stills below show the scoreboard interface and desk placement in an earlier enclosure concept.",
-        },
-        {
-          kind: "image",
-          image: {
-            src: rivalsPulseBoardDemoLive,
-            alt: "Board concept showing two six-player rosters with hero portraits and Nova highlighted",
-            caption: "In-match update. The sample scoreboard shows a 2–1 lead and keeps the player’s row easy to find.",
-          },
-        },
-        rivalsPulseBoardMyStats,
-        {
-          kind: "image",
-          image: {
-            src: rivalsPulseBoardDemoVictory,
-            alt: "Match Results screen labeled Victory with a 3–1 score and final stats for both teams",
-            caption: "Victory. The sample results return to a two-team comparison after the match.",
-          },
-        },
-        {
-          kind: "image",
-          image: {
-            src: rivalsPulseBoardDemoDesk,
-            alt: "Rendered scoreboard beneath a desktop monitor, behind a keyboard",
-            caption: "Desk concept. The final shot shows the intended placement of the display.",
-          },
-        },
       ],
     },
     {
@@ -1093,12 +1044,7 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
     { label: "RivalsPulse software", href: "https://rivalspulse.com/", kind: "website" },
     { label: "Waveshare 12.3-inch touchscreen listing", href: "https://www.ebay.com/itm/267300254614", kind: "website" },
   ],
-  socialImage: {
-    url: "/images/rivals-pulse-board-slim-white-social.jpg",
-    width: 1200,
-    height: 630,
-    alt: "Front, rear, and port views of the slim white RivalsPulse Board enclosure concept",
-  },
+  socialImage: rivalsPulseBoardSocialImage,
   builtWith: ["Raspberry Pi 5", "DSI touchscreen", "Raspberry Pi OS", "Qt Quick / QML", "CAD", "PETG"],
   technologiesLabel: "Selected and planned technologies",
   stats: [
@@ -1115,75 +1061,14 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
   sections: [
     {
       heading: "RivalsPulse Board concept demo",
-      blocks: [rivalsPulseBoardDemo, rivalsPulseBoardMyStats],
+      blocks: [rivalsPulseBoardDemo],
     },
     {
       heading: "Using the Pi beyond matches",
       blocks: [
         {
           kind: "paragraph",
-          text: "I tested the Pulse Grid Qt Quick prototype with sample match data. These walkthroughs use an earlier enclosure concept to explore what else the touchscreen could do. Switching between the Board and Raspberry Pi OS still needs implementation and on-device testing.",
-        },
-        {
-          kind: "video",
-          title: "RivalsPulse Board browser and Pi desktop concept",
-          src: "/videos/rivals-pulse-board-browser-desktop.mp4",
-          poster: "/images/rivals-pulse-board-chromium.jpg",
-          caption: "Silent concept walkthrough. In the proposed flow, Browser opens Chromium for public RivalsPulse pages and web research. Show Pi Desktop brings up Raspberry Pi OS, where Control Centre provides system settings. Return to Board brings the match interface back into view.",
-        },
-        {
-          kind: "image",
-          image: {
-            src: rivalsPulseBoardPiDesktop,
-            alt: "Raspberry Pi OS desktop displayed inside a RivalsPulse Board concept render",
-            caption: "The Raspberry Pi desktop shown at the Board’s widescreen aspect ratio.",
-          },
-        },
-        {
-          kind: "credit",
-          href: "https://www.raspberrypi.com/news/an-updated-look-for-the-raspberry-pi-desktop/",
-          label: "Raspberry Pi desktop and Control Centre screenshots from Raspberry Pi",
-        },
-        {
-          kind: "video",
-          title: "RivalsPulse Board tablet concept",
-          src: "/videos/rivals-pulse-board-tablet-concept.mp4",
-          poster: "/images/rivals-pulse-board-tablet-home.jpg",
-          caption: "Silent concept walkthrough. Tablet Home gives the Board a place to start between matches. Focus and Notes explores a timer and local notes, and Quick Settings gives common controls a place within reach.",
-        },
-        {
-          kind: "image",
-          image: {
-            src: rivalsPulseBoardFocusNotes,
-            alt: "Focus timer and local notes side by side on the Board’s touchscreen concept",
-            caption: "The Focus and Notes concept puts a timer and notes together for use between matches.",
-          },
-        },
-        {
-          kind: "gallery",
-          label: "View more Board concept screens",
-          images: [
-            {
-              src: rivalsPulseBoardChromium,
-              alt: "Chromium showing the RivalsPulse website in the Board display concept",
-              caption: "Chromium on the Board with the public RivalsPulse website.",
-            },
-            {
-              src: rivalsPulseBoardPiControlCentre,
-              alt: "Raspberry Pi OS Control Centre shown on the Board display concept",
-              caption: "Control Centre provides access to Raspberry Pi OS settings in the proposed desktop flow.",
-            },
-            {
-              src: rivalsPulseBoardTabletHome,
-              alt: "Tablet Home concept screen with shortcuts on the RivalsPulse Board display",
-              caption: "Tablet Home groups the proposed shortcuts in one view.",
-            },
-            {
-              src: rivalsPulseBoardQuickSettings,
-              alt: "Quick Settings controls on the RivalsPulse Board tablet concept screen",
-              caption: "Quick Settings puts frequently used controls within reach.",
-            },
-          ],
+          text: "Between matches, I would like the touchscreen to offer Chromium for RivalsPulse guides and web research, alongside a focus timer, local notes, and Quick Settings. A proposed desktop shortcut would open Raspberry Pi OS for access to system settings through Control Centre, with a return shortcut to the scoreboard. Switching between the Board and Raspberry Pi OS still needs implementation and on-device testing.",
         },
       ],
     },
@@ -1232,14 +1117,6 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
               caption: "Proposed port placement with engraved controller, PC, and power marks.",
             },
           ],
-        },
-        {
-          kind: "image",
-          image: {
-            src: rivalsPulseBoardEnclosure,
-            alt: "Rear enclosure plan showing a Pi on factory fixings, cover rails, display connectors, a vent and microSD hatch",
-            caption: "Earlier rear assembly drawing. The Pi mounts to the display. Printed rails support the removable, vented cover.",
-          },
         },
         {
           kind: "list",
