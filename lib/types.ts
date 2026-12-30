@@ -64,6 +64,8 @@ export type CaseStudyBlock =
   | { readonly kind: "list"; readonly ordered?: boolean; readonly items: readonly CaseStudyListItem[] }
   | { readonly kind: "flow"; readonly label: string; readonly steps: readonly { readonly heading: string; readonly text: string }[] }
   | { readonly kind: "image"; readonly image: CaseStudyImage }
+  | { readonly kind: "gallery"; readonly label: string; readonly images: readonly CaseStudyImage[] }
+  | { readonly kind: "credit"; readonly label: string; readonly href: string }
   | { readonly kind: "video"; readonly title: string; readonly src: string; readonly poster: string; readonly caption: string }
   | { readonly kind: "table"; readonly columns: readonly [string, string]; readonly rows: readonly (readonly [string, string])[] };
 export type CaseStudyLink = {

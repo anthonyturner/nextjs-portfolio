@@ -25,13 +25,13 @@ function CaseStudyNavigation(): JSX.Element {
   )
 }
 
-function CaseStudyFigure({ image }: { image: CaseStudyImage }) {
+function CaseStudyFigure({ image, sizes = '(min-width: 752px) 45rem, calc(100vw - 2rem)' }: { image: CaseStudyImage; sizes?: string }) {
   return (
     <figure>
       <Image
         src={image.src}
         alt={image.alt}
-        sizes="(min-width: 752px) 45rem, calc(100vw - 2rem)"
+        sizes={sizes}
         className="h-auto w-full rounded-lg border border-black/10 dark:border-gray-700"
       />
       <figcaption className="mt-2 text-sm text-gray-600 dark:text-gray-300">{image.caption}</figcaption>
@@ -57,6 +57,31 @@ function Block({ block }: { block: CaseStudyBlock }) {
   }
   if (block.kind === 'image') {
     return <CaseStudyFigure image={block.image} />
+  }
+  if (block.kind === 'gallery') {
+    return (
+      <details className="rounded-lg border border-black/10 p-4 dark:border-gray-700">
+        <summary className={`cursor-pointer rounded font-medium text-gray-900 dark:text-gray-100 ${focusRing}`}>
+          {block.label}
+        </summary>
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {block.images.map((image) => (
+            <CaseStudyFigure
+              key={image.src.src}
+              image={image}
+              sizes="(min-width: 752px) 21rem, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 4rem)"
+            />
+          ))}
+        </div>
+      </details>
+    )
+  }
+  if (block.kind === 'credit') {
+    return (
+      <p className="text-sm">
+        <a href={block.href} className={`rounded underline underline-offset-2 ${focusRing}`}>{block.label}</a>
+      </p>
+    )
   }
   if (block.kind === 'video') {
     return <ProjectVideo src={block.src} poster={block.poster} caption={block.caption} title={block.title} />
