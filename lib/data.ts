@@ -772,10 +772,10 @@ const observatoryCaseStudy: CaseStudy = {
 
 const rivalsPulseBoardDemo = {
   kind: "video",
-  title: "RivalsPulse Board Pulse Grid prototype",
-  src: "/videos/rivals-pulse-board-pulse-grid-demo.mp4",
-  poster: "/images/rivals-pulse-board-demo-live.jpg",
-  caption: "Silent, 30-second prototype demo with sample match data. The display starts up, connects, and waits for a match. At 2–1, the 12-player scoreboard updates Nova’s stats. In Pulse Grid’s My Stats view, a cyan pulse animates behind Nova’s hero portrait. The main grid groups 15 knockouts, 4 deaths, 7 assists, and 2,180 damage blocked. Below it are 9 final hits, 11,460 damage dealt, and 54% accuracy. The board shows a 3–1 victory, then the camera pulls back to show the display beneath a monitor.",
+  title: "RivalsPulse Board slim white enclosure and Qt Quick demo",
+  src: "/videos/rivals-pulse-board-slim-white-demo-v1.mp4",
+  poster: "/images/rivals-pulse-board-slim-white-demo-poster-v1.jpg",
+  caption: "Slim white enclosure concept · Sample match data. This silent, 30-second demo pairs rear and port concept views with Qt Quick prototype footage. The interface shows a cyan startup animation, waits for a match, updates the 12-player scoreboard, then shows Pulse Grid My Stats, Live Feed, and a 3–1 result. Enclosure fit, USB operation, and the physical status light still need bench verification.",
 } as const;
 
 const rivalsPulseBoardMyStats = {
@@ -783,7 +783,7 @@ const rivalsPulseBoardMyStats = {
   image: {
     src: rivalsPulseBoardPulseGridStats,
     alt: "Pulse Grid My Stats on the Board display, with Nova’s hero portrait beside the grouped match stats",
-    caption: "Pulse Grid’s My Stats view groups knockouts, deaths, assists, and damage blocked. A second row shows final hits, damage dealt, and accuracy. The prototype uses sample match data.",
+    caption: "Still from the earlier enclosure concept. Pulse Grid’s My Stats view groups knockouts, deaths, assists, and damage blocked. A second row shows final hits, damage dealt, and accuracy. The prototype uses sample match data.",
   },
 } as const;
 
@@ -835,9 +835,13 @@ const rivalsPulseCaseStudy: CaseStudy = {
       blocks: [
         {
           kind: "paragraph",
-          text: "I’m exploring a dedicated desk display for the Rivals Pulse scoreboard. This concept animation uses sample match data to show how the board could present an in-match update, personal stats, and the final result.",
+          text: "I’m exploring a dedicated desk display for the Rivals Pulse scoreboard. The demo shows the slim white enclosure concept alongside Qt Quick footage using sample match data.",
         },
         rivalsPulseBoardDemo,
+        {
+          kind: "paragraph",
+          text: "The stills below show the scoreboard interface and desk placement in an earlier enclosure concept.",
+        },
         {
           kind: "image",
           image: {
@@ -1111,13 +1115,7 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
   sections: [
     {
       heading: "RivalsPulse Board concept demo",
-      blocks: [
-        {
-          ...rivalsPulseBoardDemo,
-          caption: `${rivalsPulseBoardDemo.caption} The footage shows an earlier enclosure concept.`,
-        },
-        rivalsPulseBoardMyStats,
-      ],
+      blocks: [rivalsPulseBoardDemo, rivalsPulseBoardMyStats],
     },
     {
       heading: "Using the Pi beyond matches",
