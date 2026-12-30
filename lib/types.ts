@@ -43,6 +43,7 @@ export type Project = {
   readonly tags: readonly string[];
   readonly imageUrl?: StaticImageData | string;
   readonly thumbnailUrl?: StaticImageData | string;
+  readonly imageAlt?: string;
   readonly github?: string;
   readonly website?: string;
   readonly repo?: string; // "owner/name" - overlaid with GitHub data when set

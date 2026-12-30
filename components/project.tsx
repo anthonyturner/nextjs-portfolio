@@ -30,6 +30,7 @@ export default function Project({
   tags,
   imageUrl,
   thumbnailUrl,
+  imageAlt,
   github,
   website,
   videoUrl,
@@ -103,7 +104,7 @@ export default function Project({
           <button
             type="button"
             onClick={() => setIsLightboxOpen(true)}
-            aria-label={`Enlarge screenshot of ${title}`}
+            aria-label={imageAlt ? `Enlarge image: ${imageAlt}` : `Enlarge screenshot of ${title}`}
             className={`relative mt-4 block aspect-video w-full cursor-zoom-in overflow-hidden rounded-lg border border-black/10 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-gray-500 dark:hover:border-gray-500 ${focusRing}`}
           >
             <Image
@@ -144,6 +145,7 @@ export default function Project({
           isOpen={isLightboxOpen}
           imageUrl={typeof fullSizeImage === 'string' ? fullSizeImage : fullSizeImage.src}
           title={title}
+          imageAlt={imageAlt}
           onClose={() => setIsLightboxOpen(false)}
         />
       )}
