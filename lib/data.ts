@@ -17,11 +17,17 @@ import marvelRivalsAppThumb from "@/public/images/marvel-rivals-site-thumb.png";
 import marvelRivalsAppImg from "@/public/images/marvel-rivals-site.png";
 import corpcommentImg from "@/public/images/navy-project-main.jpg";
 import reactMovieDatabaseAppImg from "@/public/images/react-movie-database.png";
+import rivalsPulseBoardChromium from "@/public/images/rivals-pulse-board-chromium.jpg";
 import rivalsPulseBoardDemoDesk from "@/public/images/rivals-pulse-board-demo-desk.jpg";
 import rivalsPulseBoardDemoLive from "@/public/images/rivals-pulse-board-demo-live.jpg";
 import rivalsPulseBoardDemoVictory from "@/public/images/rivals-pulse-board-demo-victory.jpg";
 import rivalsPulseBoardEnclosure from "@/public/images/rivals-pulse-board-enclosure.webp";
+import rivalsPulseBoardFocusNotes from "@/public/images/rivals-pulse-board-focus-notes.jpg";
+import rivalsPulseBoardPiControlCentre from "@/public/images/rivals-pulse-board-pi-control-centre.jpg";
+import rivalsPulseBoardPiDesktop from "@/public/images/rivals-pulse-board-pi-desktop.jpg";
 import rivalsPulseBoardPulseGridStats from "@/public/images/rivals-pulse-board-pulse-grid-stats.jpg";
+import rivalsPulseBoardQuickSettings from "@/public/images/rivals-pulse-board-quick-settings.jpg";
+import rivalsPulseBoardTabletHome from "@/public/images/rivals-pulse-board-tablet-home.jpg";
 import rivalsPulseVoiceDemoPoster from "@/public/images/rivals-pulse-voice-demo-poster.jpg";
 import rivalsPulseThumb from "@/public/images/rivals-pulse-thumb.jpg";
 import rivalsPulseImg from "@/public/images/rivals-pulse.png";
@@ -1096,6 +1102,76 @@ const rivalsPulseBoardCaseStudy: CaseStudy = {
     {
       heading: "RivalsPulse Board concept demo",
       blocks: [rivalsPulseBoardDemo, rivalsPulseBoardMyStats],
+    },
+    {
+      heading: "Using the Pi beyond matches",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "I tested the Pulse Grid Qt Quick prototype with sample match data. These concept renders explore what else the same touchscreen could do. Switching between the Board and Raspberry Pi OS still needs implementation and on-device testing.",
+        },
+        {
+          kind: "video",
+          title: "RivalsPulse Board browser and Pi desktop concept",
+          src: "/videos/rivals-pulse-board-browser-desktop.mp4",
+          poster: "/images/rivals-pulse-board-chromium.jpg",
+          caption: "Silent concept walkthrough. In the proposed flow, Browser opens Chromium for public RivalsPulse pages and web research. Show Pi Desktop brings up Raspberry Pi OS, where Control Centre provides system settings. Return to Board brings the match interface back into view.",
+        },
+        {
+          kind: "image",
+          image: {
+            src: rivalsPulseBoardPiDesktop,
+            alt: "Raspberry Pi OS desktop displayed inside a RivalsPulse Board concept render",
+            caption: "The Raspberry Pi desktop shown at the Board’s widescreen aspect ratio.",
+          },
+        },
+        {
+          kind: "credit",
+          href: "https://www.raspberrypi.com/news/an-updated-look-for-the-raspberry-pi-desktop/",
+          label: "Raspberry Pi desktop and Control Centre screenshots from Raspberry Pi",
+        },
+        {
+          kind: "video",
+          title: "RivalsPulse Board tablet concept",
+          src: "/videos/rivals-pulse-board-tablet-concept.mp4",
+          poster: "/images/rivals-pulse-board-tablet-home.jpg",
+          caption: "Silent concept walkthrough. Tablet Home gives the Board a place to start between matches. Focus and Notes explores a timer and local notes, and Quick Settings gives common controls a place within reach.",
+        },
+        {
+          kind: "image",
+          image: {
+            src: rivalsPulseBoardFocusNotes,
+            alt: "Focus timer and local notes side by side on the Board’s touchscreen concept",
+            caption: "The Focus and Notes concept puts a timer and notes together for use between matches.",
+          },
+        },
+        {
+          kind: "gallery",
+          label: "View more Board concept screens",
+          images: [
+            {
+              src: rivalsPulseBoardChromium,
+              alt: "Chromium showing the RivalsPulse website in the Board display concept",
+              caption: "Chromium on the Board with the public RivalsPulse website.",
+            },
+            {
+              src: rivalsPulseBoardPiControlCentre,
+              alt: "Raspberry Pi OS Control Centre shown on the Board display concept",
+              caption: "Control Centre provides access to Raspberry Pi OS settings in the proposed desktop flow.",
+            },
+            {
+              src: rivalsPulseBoardTabletHome,
+              alt: "Tablet Home concept screen with shortcuts on the RivalsPulse Board display",
+              caption: "Tablet Home groups the proposed shortcuts in one view.",
+            },
+            {
+              src: rivalsPulseBoardQuickSettings,
+              alt: "Quick Settings controls on the RivalsPulse Board tablet concept screen",
+              caption: "Quick Settings puts frequently used controls within reach.",
+            },
+          ],
+        },
+      ],
     },
     {
       heading: "Choosing the electronics",
